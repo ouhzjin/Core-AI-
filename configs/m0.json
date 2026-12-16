@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "infrastructure_smoke_only",
+  "dataset": "mitdb",
+  "version": "1.0.0",
+  "pn_dir": "mitdb/1.0.0",
+  "record_ids": ["100", "105", "119", "200"],
+  "seconds_per_record": 300,
+  "lead_index": 0,
+  "tolerance_ms": 150.0,
+  "work_sampling_rate_hz": 250,
+  "seed": 20261216,
+  "training": {"prototype_channels": 32, "batch_size": 2, "samples": 4000},
+  "notes": "Pilot records are infrastructure only, not train/test evidence. Native-rate baseline uses original coordinates; 250 Hz is a proposed work rate."
+}

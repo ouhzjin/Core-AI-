@@ -1,0 +1,16 @@
+# Initial data registry and reproducibility policy
+
+| Dataset | Version/source | Research purpose | M0 status |
+|---|---|---|---|
+| MIT-BIH Arrhythmia | [1.0.0](https://physionet.org/content/mitdb/1.0.0/), DOI 10.13026/C2F305, ODC Attribution v1.0 | Native-rate QRS baseline, source beat symbol ingestion | First limited smoke set 100/105/119/200, each first 300 seconds. These are not an independent validation set. |
+| MIT-BIH Noise Stress Test | [PhysioNet](https://physionet.org/content/nstdb/) | Quality/robustness | Pending |
+| Icentia11k | [1.0](https://physionet.org/content/icentia11k-continuous-ecg/1.0/) | Large continuous single-lead training | Pending license and subset pipeline |
+| Long-Term AF | [PhysioNet](https://physionet.org/content/ltafdb/) | Long rhythm/event boundary | Pending |
+| CPSC 2021 | [PhysioNet](https://physionet.org/content/cpsc2021/) | AF boundary | Pending |
+| QTDB / LUDB | [QTDB](https://physionet.org/content/qtdb/) / [LUDB](https://physionet.org/content/ludb/) | P/QRS/T delineation | Pending |
+
+MIT-BIH source reference: Moody GB, Mark RG, DOI 10.1109/51.932724 and PhysioNet source above. Use source-specific citation/license and record retrieval date in experiment artifacts. A dataset being available is not blanket permission for every commercial product use.
+
+Patient split rule: MIT-BIH records 201 and 202 belong to the same individual; group those together. Do not mix derived records, same patients or overlapping source excerpts across train/validation/test. No patient split is claimed for the four-record M0 smoke. Future train/validation/test manifests are immutable after split, include hashes, and must be audited for duplicates.
+
+M0 streams bounded public record windows in Colab, and saves summary results on Drive; no waveforms or private data are committed. Full Icentia11k downloading is explicitly out of scope. Source data on Drive is allowed only after the relevant license and applicable data governance review.

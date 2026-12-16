@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecg-core-ai"
+version = "0.1.0"
+description = "Research-only ambulatory and wearable ECG analysis foundation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2"]
+
+[project.optional-dependencies]
+research = ["wfdb>=4.1,<5", "matplotlib>=3.7,<4"]
+training = ["torch>=2.2"]
+
+[project.scripts]
+ecg-m0-smoke = "ecg_core.evaluation.smoke:main"
+
+[tool.setuptools.packages.find]
+include = ["ecg_core*"]

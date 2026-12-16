@@ -32,3 +32,7 @@ Use only explicit cached N/S/V/F/P/U labels from H2 source scope. A reference-pr
 ## M3 H6 — binary source rhythm pilot
 
 AFDB .atr '+' marker '(AFIB' maps to AFIB=1 and '(N' maps to OTHER_RHYTHM_N=0 (source other rhythms, not heartbeat N and not synonymous with sinus rhythm). Before first marker, unknown tokens, AFL/J, boundaries/mixed windows and unsuitable signal excluded, never mapped to negative. Reference is source-native, intervals half-open, pure windows only; no event boundaries/AF burden or other rhythm recognition. See [H6 protocol](M3_H6_PROTOCOL.md).
+
+## M3 H7 — AF candidate intervals
+
+H7 predicted tiles are AF candidate / no AF candidate / unavailable (null), not confirmed clinical rhythms. Decode without reference; explicit native half-open interval candidate with requires_review=true and per-edge censoring. Reference '(AFIB' and '(N' scored only after prediction; AFL/J/unknown not negatives, their candidate time reported separately. Reference masks clip predicted events solely for evaluation. No events across excerpts or unavailable tiles. See [H7 protocol](M3_H7_PROTOCOL.md).

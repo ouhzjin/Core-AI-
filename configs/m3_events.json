@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h7_af_event_candidate_pilot",
+  "h6_run_id": "m3_h6_20261216T103633Z_369b97a1",
+  "h6_metrics_sha256": "8e3b523c3348b92fc945561b93673d45f8eb2d5792d44ecc00439122ce53b542",
+  "h6_git_commit": "07dee44af7315d128aa33c4e1091b14dd7ba20a27d4a2069e92f589bf35d12ea",
+  "window_seconds": 30,
+  "hop_seconds": 15,
+  "excerpt_seconds": 3600,
+  "excerpts_per_record": 3,
+  "batch_size": 32,
+  "event_iou": 0.5,
+  "rules": [
+    {
+      "id": "fixed_0p5",
+      "enter": 0.5,
+      "exit": 0.5,
+      "min_on_tiles": 1
+    },
+    {
+      "id": "hysteresis_0p6_0p4_2",
+      "enter": 0.6,
+      "exit": 0.4,
+      "min_on_tiles": 2
+    },
+    {
+      "id": "hysteresis_0p7_0p4_2",
+      "enter": 0.7,
+      "exit": 0.4,
+      "min_on_tiles": 2
+    },
+    {
+      "id": "hysteresis_0p5_0p4_2",
+      "enter": 0.5,
+      "exit": 0.4,
+      "min_on_tiles": 2
+    }
+  ]
+}

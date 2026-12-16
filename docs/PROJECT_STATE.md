@@ -1,7 +1,7 @@
-# Project state — M0–M2 pilots reviewed, M3 H6 ready
+# Project state — M0–M3 H6 pilots reviewed, H7 ready
 
 **Date:** 2026-12-16
-**Current milestone:** M3 — H5 actual experiment reviewed; independent H6 pure-window rhythm pilot ready for Colab. H1/H2/H4/H5 not clinically finalized.
+**Current milestone:** M3 — H6 actual pure-window experiment reviewed; H7 frozen model continuous AF candidate event pilot ready for Colab. No clinical module acceptance.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -34,15 +34,13 @@
 - Run `m2_h5_20261216T101829Z_e03cea9e`, Tesla T4; actual seven template artifacts, 158 record-method evaluations, source/cache/manifest hashes, coordinates, membership and recomputed scores verified. Colab H4 reload and frozen predictions: zero max abs difference; no local neural inference rerun. See [H5 review](M2_H5_REVIEW.md).
 - Train thresholds waveform .90 / embedding .80. XQRS test waveform 161 review units, pair F1 64.15%, purity 99.26%, repeated coverage 97.37%; embedding 346 units, pair F1 40.15%, purity 99.33%, coverage 92.20%. Proxy reference agreement, not morphology ground truth. Mixed units include 16/18 vs 15/18 S; no auto relabel. Prefer waveform research baseline; freeze test results.
 
-## M3 H6 independent rhythm pilot
+## M3 H6 actual experiment
 
-| Item | State |
-|---|---|
-| AFDB v1.0.0 source/label protocol and pre-fixed 12/4/4 record groups | implemented; patient identity unverified |
-| Bounded pure-window native ECG ingestion, explicit unavailable/mixed windows, hash validation | implemented; mocked tests only |
-| XQRS RR logistic, shared waveform encoder and separate waveform/fusion heads | implemented |
-| Validation-only checkpoint selection, per-record and missing-RR scores | implemented |
-| Real AFDB ingestion and independent GPU training | pending Colab |
-| H3, H4 improvement, H7 event boundary, H8, H9, clinical/continuous/wearable validation | pending |
+- Run `m3_h6_20261216T103633Z_369b97a1`, Tesla T4, 133,956 parameters, 12 epochs, waveform best 9, fusion best 1. Actual 1,236 pure windows (716/250/270) from fixed 12/4/4 AFDB records; independent patient identity unverified. Actual cache, all declared artifact and metrics hashes, validation-selected epochs, scaler, recorded predictions and every aggregate/per-record/RR subgroup score audited. RR probabilities exactly reproduced; neural checkpoint bytes verified, neural inference not rerun locally.
+- Test macro-F1: RR logistic 86.43%, waveform 71.90%, fusion 67.94%. AFIB TP/FN: 135/18, 112/41, 81/72; RR comparator preferred for pilot; no retuning on viewed test. H6 not accepted clinically. [H6 review](M3_H6_REVIEW.md).
 
-See [H6 protocol](M3_H6_PROTOCOL.md), `configs/m3_rhythm.json`, `notebooks/06_rhythm_train.ipynb`. Local 67 tests discovered, 62 passed and 5 skipped (PyTorch unavailable). Notebook source compiled; actual H6 GPU and real AFDB ingestion pending. No clinical performance or acceptance.
+## M3 H7 continuous event pilot
+
+- Frozen H6 model audit and checkpoint reproduction, label-independent 3×1 h excerpt selection on each existing 4+4 held-out (H6-exposed) record, 30s/15s score fusion, hard abstention, fixed/validation-only selected hysteresis, native time/event scoring, censored edges, artifact hashes and resume implemented. No new neural training or independent test claim.
+- Local 78 tests: 73 passed, 5 skipped (Torch/WFDB unavailable). Synthetic H7 workflow/interruption resume tested; actual H6 non-neural audit passed. New real H7 checkpoint re-inference and continuous signals pending Colab. See [H7 protocol](M3_H7_PROTOCOL.md), `configs/m3_events.json`, `notebooks/07_event_pilot.ipynb`.
+- H3, H4 improvement, H8/H9, full-record/independent/wearable validation pending. No AF burden/clinical diagnosis or deployment claim.

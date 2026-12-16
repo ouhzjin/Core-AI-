@@ -28,3 +28,7 @@ All explicitly recognized reference beat symbols feed positive QRS locations (in
 
 ## M2 H4 — project-local coarse beat targets
 Use only explicit cached N/S/V/F/P/U labels from H2 source scope. A reference-present class absent in training is unavailable for prediction and counted as error if missed; do not relabel it U/N. No claim of AAMI EC57 scoring or fine PAC/PVC clinical subclasses. See [H4 protocol](M2_H4_PROTOCOL.md).
+
+## M3 H6 — binary source rhythm pilot
+
+AFDB .atr '+' marker '(AFIB' maps to AFIB=1 and '(N' maps to OTHER_RHYTHM_N=0 (source other rhythms, not heartbeat N and not synonymous with sinus rhythm). Before first marker, unknown tokens, AFL/J, boundaries/mixed windows and unsuitable signal excluded, never mapped to negative. Reference is source-native, intervals half-open, pure windows only; no event boundaries/AF burden or other rhythm recognition. See [H6 protocol](M3_H6_PROTOCOL.md).

@@ -24,3 +24,7 @@ Each beat row preserves record, patient group, split, lead, native sample and 36
 
 ## M2 H5 record-local template pilot
 Template ID scoped by center source (oracle/XQRS/neural), feature method, record and first native member; immutable member source samples, patient group/lead/split, real representative native sample, optional median 200-work-sample physical-mV waveform and similarity. All observations represented, including isolated review units. requires_review=true and auto_relabel_allowed=false. Reference-class membership diagnostics in separate metrics (proxy only, unmatched/missed separately counted); no template label overrides H4.
+
+## M3 H6 rhythm-window artifacts
+
+Each row: record ID (patient-group proxy, unverified), split, native start/end sample, exact source rhythm token, two-class index, RR status. Record manifest: native lead/unit/rate, complete rhythm intervals, selected bounded blocks, eligible grid-window counts, rejected windows, accepted count. NPZ: 7500 physical-mV samples per window, nine RR features (seconds, Hz, dimensionless ratio and validity; zero placeholders when unavailable), int64 binary labels. Record groups fixed before training. Probabilities uncalibrated, window-level only; separate RR-only, waveform and fused scores; do not produce standard clinical events or AF burden from this dataset.

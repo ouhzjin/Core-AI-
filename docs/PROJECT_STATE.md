@@ -1,7 +1,7 @@
-# Project state — M0 verified, M1a reviewed, M1b H2 artifact-reviewed, M2 H4 reviewed, H5 template pilot ready
+# Project state — M0–M2 pilots reviewed, M3 H6 ready
 
 **Date:** 2026-12-16
-**Current milestone:** M2 — H4 first experiment reviewed; H5 record-local template review pilot. H1/H2/H4 not clinically finalized.
+**Current milestone:** M3 — H5 actual experiment reviewed; independent H6 pure-window rhythm pilot ready for Colab. H1/H2/H4/H5 not clinically finalized.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -29,17 +29,20 @@
 - Run `m2_h4_20261216T100316Z_70c154cc`, Tesla T4, 70,534 parameters, 15 epochs, best epoch 6. Run/metrics/history/H2 cache and prediction identities verified. All oracle and two cascade aggregate/per-subject/record classification scores reconstructed from actual saved predictions. 17,864 archived 128-d embedding rows finite/unit-normalized, coordinate/label index and hash verified. Checkpoints exist; bytes/inference not rerun yet.
 - Held-out reference-point test accuracy 80.38%, macro-F1 45.78% (logistic baseline 44.09% macro); XQRS cascade macro-F1 45.20%, learned H2 cascade 42.69%. S 0/18, F 0/6, V recall 84.77%, precision 31.36%; logistic V F1 70.67% versus neural 45.78%. Not accepted as a classifier. No automatic template class transfer. Test supports only five classes; U absent. See [H4 review](M2_H4_REVIEW.md).
 
-## M2 H5 candidate template pilot
+## M2 H5 actual experiment
+
+- Run `m2_h5_20261216T101829Z_e03cea9e`, Tesla T4; actual seven template artifacts, 158 record-method evaluations, source/cache/manifest hashes, coordinates, membership and recomputed scores verified. Colab H4 reload and frozen predictions: zero max abs difference; no local neural inference rerun. See [H5 review](M2_H5_REVIEW.md).
+- Train thresholds waveform .90 / embedding .80. XQRS test waveform 161 review units, pair F1 64.15%, purity 99.26%, repeated coverage 97.37%; embedding 346 units, pair F1 40.15%, purity 99.33%, coverage 92.20%. Proxy reference agreement, not morphology ground truth. Mixed units include 16/18 vs 15/18 S; no auto relabel. Prefer waveform research baseline; freeze test results.
+
+## M3 H6 independent rhythm pilot
 
 | Item | State |
 |---|---|
-| Read-only audit and frozen H2/H4 data source | actual files verified |
-| Record/patient/lead-local waveform and H4 embedding grouping | implemented |
-| Complete linkage, training-only threshold grid, isolated review units | implemented |
-| Representative/median wave, native members, no automatic class modifications | implemented |
-| Reference and both detector-path metrics, matched-only proxy/conflicts and coverage | implemented |
-| Real-cache train-only H5 preflight | waveform .90 (435 units), embedding .80 (397 units) |
-| H5 Colab end-to-end including frozen H4 checkpoint re-inference | pending |
-| H3, H4 improvement, H6-H9, continuous-device and external validation | pending |
+| AFDB v1.0.0 source/label protocol and pre-fixed 12/4/4 record groups | implemented; patient identity unverified |
+| Bounded pure-window native ECG ingestion, explicit unavailable/mixed windows, hash validation | implemented; mocked tests only |
+| XQRS RR logistic, shared waveform encoder and separate waveform/fusion heads | implemented |
+| Validation-only checkpoint selection, per-record and missing-RR scores | implemented |
+| Real AFDB ingestion and independent GPU training | pending Colab |
+| H3, H4 improvement, H7 event boundary, H8, H9, clinical/continuous/wearable validation | pending |
 
-See [H5 protocol](M2_H5_PROTOCOL.md) and notebook 05b_template_pilot.ipynb. Local checks: 59 tests discovered, 56 passed, 3 Torch-dependent tests skipped (PyTorch unavailable). Train-only threshold/preflight performed, not an independent H5 validation. Actual checkpoint inference and held-out H5 run need Colab. No production clinical acceptance.
+See [H6 protocol](M3_H6_PROTOCOL.md), `configs/m3_rhythm.json`, `notebooks/06_rhythm_train.ipynb`. Local 67 tests discovered, 62 passed and 5 skipped (PyTorch unavailable). Notebook source compiled; actual H6 GPU and real AFDB ingestion pending. No clinical performance or acceptance.

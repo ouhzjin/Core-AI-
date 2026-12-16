@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "afdb",
+  "version": "1.0.0",
+  "pn_dir": "afdb/1.0.0",
+  "seed": 20261216,
+  "sampling_rate_hz": 250,
+  "lead_index": 0,
+  "window_seconds": 30,
+  "windows_per_block": 4,
+  "max_blocks_per_class_per_record": 10,
+  "class_names": ["OTHER_RHYTHM_N", "AFIB"],
+  "split_groups": {
+    "train": ["05261", "06453", "04015", "08215", "08378", "06426", "04048", "04746", "08219", "04908", "07910", "05091"],
+    "validation": ["04936", "04126", "07162", "08455"],
+    "test": ["06995", "07879", "07859", "05121"]
+  },
+  "excluded_records": {
+    "00735": "annotation-only",
+    "03665": "annotation-only",
+    "04043": "documented missing ECG blocks",
+    "08405": "documented missing ECG blocks",
+    "08434": "documented missing ECG blocks"
+  },
+  "training": {"epochs": 12, "batch_size": 32, "learning_rate": 0.0003, "weight_decay": 0.0001}
+}

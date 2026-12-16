@@ -21,3 +21,7 @@ M0 streams bounded public record windows in Colab, and saves summary results on 
 
 ## M1b H2 source
 MIT-BIH 1.0.0 first 300s/native channel 0 for 47 of 48 public records; 207 excluded for this pilot, 201/202 grouped. Fixed 30/8/8 subject split; all exposed M0 records train only. No derived records mixed. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md). First Colab experiment's actual cache/manifest hashes, mask coverage and frozen prediction scores independently verified (see [H2 review](M1_H2_REVIEW.md)). H4 reuses this frozen cache without downloading new data.
+
+## M3 H6 approved bounded public research source
+
+[MIT-BIH Atrial Fibrillation Database v1.0.0](https://physionet.org/content/afdb/1.0.0/), DOI 10.13026/C2MW2D, ODC Attribution v1.0. Source rhythm .atr; 25 records, 23 with signals. Exclude 00735/03665 annotation-only and 04043/08405/08434 known missing ECG blocks. Use 20 fixed record groups 12/4/4 (patient identity not verified). Source 250 Hz channel 0; pure aligned 30s windows; no .qrs/.qrsc labels, no mixed-dataset training or claims of overlap-free subjects. Real ingestion pending Colab. [H6 protocol](M3_H6_PROTOCOL.md).

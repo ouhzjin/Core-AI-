@@ -40,11 +40,16 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M2 / H5 morphology template pilot
 
-[Open H5 template notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05b_template_pilot.ipynb). Frozen H2/H4 inputs; compare record-local QRS-waveform correlation and H4 embedding complete-linkage grouping, train-only threshold selection, reference/XQRS/neural H2 comparisons. Each beat retained; representative samples, median work waves, mixed reference diagnostics and explicit review-only templates, **no automatic classification changes**. Source training-only preflight complete; Colab held-out execution pending. [H5 protocol](docs/M2_H5_PROTOCOL.md).
+[Open H5 template notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05b_template_pilot.ipynb). Frozen H2/H4 inputs; compare record-local QRS-waveform correlation and H4 embedding complete-linkage grouping, train-only threshold selection, reference/XQRS/neural H2 comparisons. Each beat retained; representative samples, median work waves, mixed reference diagnostics and explicit review-only templates, **no automatic classification changes**. Actual Colab artifact review complete; waveform comparator outperformed frozen learned embeddings on test reference-label pair F1. [H5 protocol](docs/M2_H5_PROTOCOL.md) and [H5 review](docs/M2_H5_REVIEW.md).
+
+### Google Colab: M3 / H6 independent rhythm candidate pilot
+
+[Open H6 rhythm-training notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/06_rhythm_train.ipynb). New bounded AFDB v1.0.0 dataset, fixed 12/4/4 recording groups (patient identities unverified). Compare RR logistic, waveform CNN and waveform+RR fusion on pure 30-second AFIB versus other-rhythm (N-marker) windows. No H4 dependence; no episode boundary, AF burden, sinus label or clinical diagnostic claim. See [protocol](docs/M3_H6_PROTOCOL.md) and [config](configs/m3_rhythm.json). First real Colab ingestion/training pending.
 
 ### Local deterministic checks
 
 ```sh
+python -m pip install -r requirements-m1.txt
 python -m pip install -e ".[research]"
 python -m unittest discover -s tests -v
 python -m ecg_core.evaluation.smoke --config configs/m0.json --output-root /path/to/research/evaluation

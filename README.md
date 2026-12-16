@@ -13,6 +13,8 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M0
 
+**Recommended:** [M0 one-click startup](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/M0_START_HERE.ipynb) combines both workflows below in a single Colab runtime. Authorize Drive and select Run all; monitor environment.json and smoke_report.json.
+
 1. Open [00: Environment and synthetic multi-head smoke test](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/00_environment.ipynb).
 2. Authorize Google Drive mounting (same account that owns the private research folder `MyDrive/ECG-Core-AI`). Set the runtime to GPU if available; CPU is sufficient for an initial wiring smoke.
 3. Run all cells. The notebook clones the current GitHub source, runs unit checks and one optimization step on **synthetic** inputs, and saves a versioned environment report to Drive.

@@ -12,7 +12,7 @@
 | Tests | deterministic local core tests passed; exact test count and command below |
 | QRS baseline | WFDB XQRS wrapper and bounded 4-record public smoke runner implemented; live PhysioNet evaluation pending Colab runtime |
 | Multi-head prototype | untrained shape contract (quality/QRS/beat/embedding/rhythm); synthetic optimization check prepared for Colab; not trained on physiological data |
-| Google Colab | 00 and 01 entrypoints prepared; user Drive mount and runtime execution must be verified before declaring pass |
+| Google Colab | 00 and 01 modular entrypoints plus M0_START_HERE one-click entrypoint prepared; user Drive mount and runtime execution must be verified before declaring pass |
 | Dataset patient-level split | design rules documented; no training split or independent evaluation created yet |
 | Training M1+ | pending; not started |
 

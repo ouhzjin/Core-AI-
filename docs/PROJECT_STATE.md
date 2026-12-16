@@ -1,31 +1,34 @@
-# Project state — M0 research infrastructure
+# Project state — M0 verified, M1a H1 ready for Colab
 
-**Date:** 2026-12-16
-**Current milestone:** M0 — repository, data contracts, Colab entrypoints, bounded public-data smoke checks
-**Clinical status:** research prototype only; no validated clinical performance, classification, or clinical deployment.
+**Date:** 2026-12-16  
+**Current milestone:** M1a — H1 quality data + independent quality-head pilot; original M1 also includes H2 QRS learning, not yet implemented.  
+**Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
+
+## M0 actual cloud execution
+
+- Canonical starting code: c4bf99a662292428a9e573e05a936709356e834eb92cfcc827618bb3248b1e8e.
+- 2026-12-16 M0 environment report (04:10 UTC): Tesla T4, CUDA available, Python 3.13.18, Torch 2.14.1+cu130, WFDB 4.3.1; one synthetic optimizer step finite, 30,030 parameters. Not physiological model training.
+- M0 public smoke (04:11 UTC): four MIT-BIH records 100/105/119/200, first 300 seconds each, native 360 Hz MLII, 150 ms match tolerance, XQRS baseline; 1546 TP, 1 FP, 1 FN, F1 99.935%, no run errors. Selected pilot only, not independent clinical validation or a trained model.
+- Colab/Gemini import-path fix synced to main in 020c4e8a4921de21fa3877d19a5a02aad623b2cdda348d700ee8cbcce6ca80d3, verified 19 source cells equal to saved Drive notebook. M0_START_HERE current source preserves fix and omits saved cell outputs. No historical rewrite.
+- M0 gate: actual reports and plot verified in Drive. GitHub stores source only going forward; outputs in the private project Drive.
+
+## M1a H1 gate
 
 | Item | State |
 |---|---|
-| Development plan | committed, preserved |
-| Cloud project storage | Google Drive root + notebooks/datasets/checkpoints/models/experiments/evaluation/reports/exports folders prepared |
-| Python package foundation | implemented for source data contracts, MIT-BIH mapping, sample-rate mapping, research QRS matching |
-| Tests | deterministic local core tests passed; exact test count and command below |
-| QRS baseline | WFDB XQRS wrapper and bounded 4-record public smoke runner implemented; live PhysioNet evaluation pending Colab runtime |
-| Multi-head prototype | untrained shape contract (quality/QRS/beat/embedding/rhythm); synthetic optimization check prepared for Colab; not trained on physiological data |
-| Google Colab | 00 and 01 modular entrypoints plus M0_START_HERE one-click entrypoint prepared; user Drive mount and runtime execution must be verified before declaring pass |
-| Dataset patient-level split | design rules documented; no training split or independent evaluation created yet |
-| Training M1+ | pending; not started |
+| BUT QDB 1.0.0 source and label semantics | source documentation/CSV/header checked; CC BY 4.0 attribution retained |
+| Patient split | explicit 9 train / 3 validation / 3 test subject IDs; repeats grouped; data inventory pending |
+| Bounded acquisition and hashed manifest | implemented; mocked-source test passes; actual network acquisition pending Colab |
+| Traditional SQI baseline and H1 CNN | implemented; H1 shares M0 encoder architecture, independently trained head |
+| Epoch checkpoint / resume / validation-only selection | implemented; actual GPU run and resume verification pending |
+| Quality metrics | unit tested, including poor-quality false acceptance, absent labels and patient grouping |
+| Colab notebook | 02_quality_train.ipynb ready, requires GPU runtime and Drive mount |
+| H1 actual trained weights, validation, test results | **pending Colab execution** |
+| H2 learned QRS, downstream modules and clinical validation | pending, not part of M1a |
 
-Verified local checks: `python -m unittest discover -s tests -v` (14 deterministic tests, all pass); `python -m compileall -q ecg_core scripts tests` (pass). Local environment lacks WFDB/PyTorch, so actual data acquisition and GPU validation are intentionally pending Colab. Do not treat these as model-quality tests.
-
-## M0 gate
-
-- [x] Source code, versioned configs and data contracts.
-- [x] Deterministic unit checks for labels, sample coordinates, missing data, matching and aggregation.
-- [ ] Execute 00 in Colab, confirm GPU/CPU and synthetic loss/gradient, store environment JSON.
-- [ ] Execute 01 in Colab, verify four source windows, timing/labels, XQRS results, saved JSON and plot.
-- [ ] Review smoke output before creating a patient-group split and training H1/H2.
+See M1_H1_PROTOCOL.md for data, sampling, limits and evaluation.
+Local deterministic tests: 28 discovered, 27 passed, 1 Torch forward/backward skipped (local PyTorch unavailable). Python and notebook source compilation checked. Mock-source preparation uses synthetic data only; does not establish actual PhysioNet accessibility or real-model performance.
 
 ## Next
 
-After both notebooks are verified, implement M1 quality annotations and noise feature baseline, a labelled QRS segmentation learner, protocol-defined cross-dataset separation, and resume-capable training. Formal event definitions and statistics schemas must be clinically reviewed as planned. P/T delineation and rare rhythm tasks remain deferred.
+Run 02_quality_train.ipynb on Colab; review dataset manifest, H1 vs SQI metrics, subgroup coverage and false accept/reject examples. No expansion to H2 or joint optimization until the quality pilot has an honest reviewed result. Do not interpret H1 window quality as clinical diagnosis or validated downstream rhythm usability.

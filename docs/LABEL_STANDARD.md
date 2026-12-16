@@ -18,3 +18,7 @@ Reference: https://physionet.org/physiotools/wpg/wpg_36.htm
 This is a project-local research mapping, not the AAMI EC57 five-class scoring mapping. Expand only with source-specific review; define the formal evaluation mapping separately before claiming EC57 results. Unclassified records outside the explicit map are not used as beat-classification targets by default.
 
 Task availability masks are independent. M0 has reference beat coordinates and limited source beat labels; no manually reviewed dense quality/rhythm/delineation targets are asserted. A beat may occur during a rhythm event without either label replacing the other.
+
+## M1 H1 — expert consensus quality labels
+
+BUT QDB v1.0.0 consensus 1/2/3 maps to H1 targets 0/1/2 (visible waveforms / QRS discernible only / unreliable QRS). Source class 0, unlabelled, mixed-class or non-finite windows are excluded from supervised targets and never interpreted as normal. Source label, original interval and task provenance are preserved. QRS/morphology suitability is only a source-defined proxy; rhythm usability and specific noise types are unknown. See [M1 H1 protocol](M1_H1_PROTOCOL.md).

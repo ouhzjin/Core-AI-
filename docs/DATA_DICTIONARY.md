@@ -11,3 +11,7 @@ All source/reference coordinates are integers on the original recording's sample
 | experiment | run_id, dataset scope, Git revision, package versions, result path and status | checkpoint, seed, split hash, rules version |
 
 M0 reads contiguous, finite windows only; non-finite values are explicitly rejected, not silently interpolated. Resampling is a research-only utility for finite windows; XQRS baseline runs in native sampling coordinates. The conversion from source index to target index uses rational sampling-rate mapping with half-up rounding. Endpoints and window offsets are retained separately. Resampled analysis coordinates are not replacements for source annotations.
+
+## M1 quality window (research v1)
+
+Each row associates an original sample interval, record/subject/split, original units/lead, source consensus quality (1/2/3) and H1 class index (0/1/2) with a fixed 2,000-sample 250 Hz physical-mV window. All source intervals are 8 s at 1 kHz and 0-based half-open. Unlabelled/mixed/nonfinite samples are excluded, documented in sampling limitations; never filled with a clean class. Source annotation hashes, waveform artifact hash, split and sampling cap are saved in a dataset manifest, which is hashed again in the training run. Window probabilities are uncalibrated research scores, not standard clinical quality_intervals yet.

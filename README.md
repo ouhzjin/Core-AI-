@@ -21,6 +21,15 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 4. Continue with [01: Public MIT-BIH data and XQRS baseline smoke](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/01_prepare_data.ipynb). It streams at most four public records, 300 seconds per record, and saves an isolated research smoke report and a small illustration.
 5. Results are research infrastructure checks only, not an independent test split or evidence of clinical accuracy. No full dataset training begins automatically.
 
+### Google Colab: M1a / H1 quality training
+
+**[Open H1 quality-training notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/02_quality_train.ipynb)**. Select GPU, mount the already-created research Drive, Run all. The notebook checks imports and tests in a fresh interpreter, prepares bounded expert-labelled BUT QDB 1.0.0 windows with subject separation (9/3/3), trains a quality-only CNN and a traditional SQI logistic baseline, saves resumable checkpoints and compares validation/test metrics on a research pilot. No full dataset download, external diagnosis or clinical accuracy claims.
+
+- [M1 H1 protocol](docs/M1_H1_PROTOCOL.md)
+- [Configuration and frozen subject split](configs/m1_quality.json)
+- All data and generated metrics/checkpoints stay under the dedicated Google Drive project. No experiment outputs in GitHub.
+- If training is interrupted, re-open with original dataset/run paths, enable RESUME and run all; a matching commit/config/dataset/environment is required. Do not overwrite a completed run.
+
 ### Local deterministic checks
 
 ```sh

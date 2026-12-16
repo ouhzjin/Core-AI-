@@ -14,3 +14,7 @@ MIT-BIH source reference: Moody GB, Mark RG, DOI 10.1109/51.932724 and PhysioNet
 Patient split rule: MIT-BIH records 201 and 202 belong to the same individual; group those together. Do not mix derived records, same patients or overlapping source excerpts across train/validation/test. No patient split is claimed for the four-record M0 smoke. Future train/validation/test manifests are immutable after split, include hashes, and must be audited for duplicates.
 
 M0 streams bounded public record windows in Colab, and saves summary results on Drive; no waveforms or private data are committed. Full Icentia11k downloading is explicitly out of scope. Source data on Drive is allowed only after the relevant license and applicable data governance review.
+
+## M1 H1 approved public research source
+
+[BUT QDB v1.0.0](https://physionet.org/content/butqdb/1.0.0/) — DOI 10.13026/kah4-0w24; CC BY 4.0; 18 ambulatory recording sessions, 15 subjects, 1kHz single lead; expert consensus quality. Fixed 9/3/3 subject split, first three record-ID digits are subject identifier; all repeats stay together. Read bounded labelled ranges only, ECG only, no demographic file or accelerometer requested. Status: ingestion and split tooling implemented, actual Colab retrieval/training pending. Attribution and protocol: [M1_H1_PROTOCOL.md](M1_H1_PROTOCOL.md). Other datasets remain pending for H2 and external robustness.

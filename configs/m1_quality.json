@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "purpose": "h1_quality_research_pilot",
+  "dataset": "butqdb",
+  "version": "1.0.0",
+  "seed": 20261216,
+  "source_sampling_rate_hz": 1000,
+  "work_sampling_rate_hz": 250,
+  "window_seconds": 8,
+  "max_blocks_per_record_class": 4,
+  "max_windows_per_block": 8,
+  "subject_split": {
+    "train": ["100", "103", "104", "111", "113", "115", "121", "124", "126"],
+    "validation": ["105", "118", "123"],
+    "test": ["114", "122", "125"]
+  },
+  "training": {
+    "epochs": 12,
+    "batch_size": 24,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "channels": 32
+  }
+}

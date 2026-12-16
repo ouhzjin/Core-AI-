@@ -1,0 +1,3 @@
+# Colab-provided PyTorch/CUDA must not be overwritten.
+-r requirements.txt
+scikit-learn>=1.4,<2

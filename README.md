@@ -36,7 +36,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M2 / H4 beat classification
 
-[Open H4 beat-classification notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05_beat_train.ipynb). Reuse the user-confirmed H2 dataset/experiment in the same Drive; exact cache and split verification before training. Compare morphology/RR CNN vs logistic regression on reference points, and both frozen XQRS and neural H2 localization cascades at 50ms. Export 128-d morphology embeddings for future H5. Actual H4 GPU training pending; clinical validation and real-time wearable applicability are not established. [H4 protocol](docs/M2_H4_PROTOCOL.md).
+[Open H4 beat-classification notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05_beat_train.ipynb). Reuse the user-confirmed H2 dataset/experiment in the same Drive; exact cache and split verification before training. Compare morphology/RR CNN vs logistic regression on reference points, and both frozen XQRS and neural H2 localization cascades at 50ms. Export 128-d morphology embeddings for future H5. First H4 GPU experiment verified against prediction artifacts; poor S/F and V precision mean H4 is not accepted as a classifier. [H4 review](docs/M2_H4_REVIEW.md). Clinical and real-time wearable applicability are not established. [H4 protocol](docs/M2_H4_PROTOCOL.md).
+
+### Google Colab: M2 / H5 morphology template pilot
+
+[Open H5 template notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05b_template_pilot.ipynb). Frozen H2/H4 inputs; compare record-local QRS-waveform correlation and H4 embedding complete-linkage grouping, train-only threshold selection, reference/XQRS/neural H2 comparisons. Each beat retained; representative samples, median work waves, mixed reference diagnostics and explicit review-only templates, **no automatic classification changes**. Source training-only preflight complete; Colab held-out execution pending. [H5 protocol](docs/M2_H5_PROTOCOL.md).
 
 ### Local deterministic checks
 

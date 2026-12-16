@@ -21,3 +21,6 @@ Cached native ECG in physical mV (original 360Hz coordinates), 250Hz work ECG, s
 
 ## M2 H4 beat and embedding artifacts
 Each beat row preserves record, patient group, split, lead, native sample and 360Hz rate, 250Hz center and half-open morphology interval, RR model features/masks, reference-centered flag and source mask fraction. Predictions contain six-class probabilities in fixed N/S/V/F/P/U order, with train-missing classes unavailable (zero probability); values are uncalibrated. Separate frozen XQRS/neural cascade scores include unmatched locations. H5 precursor stores 128-dimensional embedding arrays by split with aligned row index and SHA-256; no templates or clinical classification claimed yet.
+
+## M2 H5 record-local template pilot
+Template ID scoped by center source (oracle/XQRS/neural), feature method, record and first native member; immutable member source samples, patient group/lead/split, real representative native sample, optional median 200-work-sample physical-mV waveform and similarity. All observations represented, including isolated review units. requires_review=true and auto_relabel_allowed=false. Reference-class membership diagnostics in separate metrics (proxy only, unmatched/missed separately counted); no template label overrides H4.

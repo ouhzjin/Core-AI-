@@ -1,7 +1,7 @@
-# Project state — M0 verified, M1a reviewed, M1b H2 artifact-reviewed, M2 H4 ready for GPU trial
+# Project state — M0 verified, M1a reviewed, M1b H2 artifact-reviewed, M2 H4 reviewed, H5 template pilot ready
 
 **Date:** 2026-12-16
-**Current milestone:** M2 — independent H4 classification following H2 artifact review. H1/H2 pilots not clinically finalized.
+**Current milestone:** M2 — H4 first experiment reviewed; H5 record-local template review pilot. H1/H2/H4 not clinically finalized.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -24,18 +24,22 @@
 - Validation 50ms F1: neural 99.78%, XQRS 99.25%; test 50ms F1: neural 95.21%, XQRS 99.46% (neural: 2901/48/244 TP/FP/FN; XQRS: 3114/3/31). Test 150ms F1: neural 96.49%, XQRS 99.52%. Neural generalization is inadequate relative to this baseline. Freeze both predictions, do not tune on reviewed test. Prefer XQRS for pilot cascade comparison; no clinical acceptance. See [H2 review](M1_H2_REVIEW.md).
 - H2 source protocol: 47 records / 46 groups (30/8/8), M0 exposed records train only, first 300s, native channel 0, record 207 excluded. Verified scored time 14,018.675 / 14,100 s and 17,864 / 17,941 reference beats. Record 114 (V5 first lead) accounts for 197 / 244 neural misses; V sensitivity 83.98% neural / 88.28% XQRS. Descriptive, no tuning on reviewed test. H4 audit repeats cache and frozen metric checks.
 
-## M2 H4 / H5 precursor
+## M2 H4 actual experiment
+
+- Run `m2_h4_20261216T100316Z_70c154cc`, Tesla T4, 70,534 parameters, 15 epochs, best epoch 6. Run/metrics/history/H2 cache and prediction identities verified. All oracle and two cascade aggregate/per-subject/record classification scores reconstructed from actual saved predictions. 17,864 archived 128-d embedding rows finite/unit-normalized, coordinate/label index and hash verified. Checkpoints exist; bytes/inference not rerun yet.
+- Held-out reference-point test accuracy 80.38%, macro-F1 45.78% (logistic baseline 44.09% macro); XQRS cascade macro-F1 45.20%, learned H2 cascade 42.69%. S 0/18, F 0/6, V recall 84.77%, precision 31.36%; logistic V F1 70.67% versus neural 45.78%. Not accepted as a classifier. No automatic template class transfer. Test supports only five classes; U absent. See [H4 review](M2_H4_REVIEW.md).
+
+## M2 H5 candidate template pilot
 
 | Item | State |
 |---|---|
-| Reference-centred H4 morphology/RR and six-class training | implemented |
-| Patient separation, explicit missing-class support, train-only baseline | implemented and deterministic tests |
-| XQRS and neural H2 cascades, matched-only and true end-to-end scores | implemented, frozen location counts verified at runtime |
-| 128-d morphology embedding/index for H5, provenance and checkpoint | implemented; embedding quality not evaluated |
-| Colab entry | 05_beat_train.ipynb |
-| H4 GPU training and held-out metrics | pending |
-| H3 delineation / H5 clustering / H6-H9 / external validation | pending |
+| Read-only audit and frozen H2/H4 data source | actual files verified |
+| Record/patient/lead-local waveform and H4 embedding grouping | implemented |
+| Complete linkage, training-only threshold grid, isolated review units | implemented |
+| Representative/median wave, native members, no automatic class modifications | implemented |
+| Reference and both detector-path metrics, matched-only proxy/conflicts and coverage | implemented |
+| Real-cache train-only H5 preflight | waveform .90 (435 units), embedding .80 (397 units) |
+| H5 Colab end-to-end including frozen H4 checkpoint re-inference | pending |
+| H3, H4 improvement, H6-H9, continuous-device and external validation | pending |
 
-This is source-code progress, not verified H4 training or template performance. H2 holdout already reviewed, so external validation remains essential. See [H4 protocol](M2_H4_PROTOCOL.md).
-
-Local checks: 50 tests discovered, 47 passed, 3 Torch-dependent tests skipped locally (PyTorch unavailable). Notebook source code and modules compile. Real H2 cache preflight: 11,758 / 2,961 / 3,145 H4 reference-centered beats; both frozen detector crops and training-only logistic feature pipeline verified. Validation S=2, F=3, U absent from both validation/test; rare-class generalization cannot be established. Actual GPU tests/training and resume continuity need Colab validation.
+See [H5 protocol](M2_H5_PROTOCOL.md) and notebook 05b_template_pilot.ipynb. Local checks: 59 tests discovered, 56 passed, 3 Torch-dependent tests skipped (PyTorch unavailable). Train-only threshold/preflight performed, not an independent H5 validation. Actual checkpoint inference and held-out H5 run need Colab. No production clinical acceptance.

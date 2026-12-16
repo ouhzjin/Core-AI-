@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "purpose": "h5_record_local_template_research_pilot",
+  "algorithm_version": "h5_complete_linkage_v1",
+  "work_sampling_rate_hz": 250,
+  "source_sampling_rate_hz": 360,
+  "core_pre_samples": 30,
+  "core_post_samples": 45,
+  "waveform_min_rms_mv": 0.0001,
+  "minimum_repeated_template_size": 3,
+  "max_record_beats": 2000,
+  "similarity_grid": {
+    "waveform": [0.90, 0.93, 0.96, 0.98],
+    "embedding": [0.80, 0.85, 0.90, 0.95, 0.98]
+  },
+  "selection": "train_record_mean_reference_pair_f1",
+  "matching_tolerance_ms": 50
+}

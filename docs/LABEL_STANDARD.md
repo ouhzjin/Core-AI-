@@ -25,3 +25,6 @@ BUT QDB v1.0.0 consensus 1/2/3 maps to H1 targets 0/1/2 (visible waveforms / QRS
 
 ## M1b H2 reference labels
 All explicitly recognized reference beat symbols feed positive QRS locations (including paced/unclassifiable beats); other annotation symbols are not positive locations. Explicit source nonbeat codes (rhythm/quality changes, non-conducted P-wave, comments) are distinct from ambiguous or unsupported annotations locally masked. VF/flutter scope and record edges excluded per protocol. No H1 prediction removes H2 references, and no beat diagnosis inferred. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md).
+
+## M2 H4 — project-local coarse beat targets
+Use only explicit cached N/S/V/F/P/U labels from H2 source scope. A reference-present class absent in training is unavailable for prediction and counted as error if missed; do not relabel it U/N. No claim of AAMI EC57 scoring or fine PAC/PVC clinical subclasses. See [H4 protocol](M2_H4_PROTOCOL.md).

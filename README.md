@@ -32,7 +32,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M1b / H2 QRS localization
 
-[Open H2 QRS-training notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/03_qrs_train.ipynb). H1's first real experiment was reviewed; see [H1 findings](docs/M1_H1_REVIEW.md). H2 is separately trained on bounded MIT-BIH patient-held-out windows, compares to native XQRS at 50/150ms, fuses overlap probabilities and maps predictions to original sample points. Detailed [H2 protocol](docs/M1_H2_PROTOCOL.md). GPU/Drive execution and results pending. No H1 prediction gating.
+[Open H2 QRS-training notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/03_qrs_train.ipynb). H1's first real experiment was reviewed; see [H1 findings](docs/M1_H1_REVIEW.md). H2 is separately trained on bounded MIT-BIH patient-held-out windows, compares to native XQRS at 50/150ms, fuses overlap probabilities and maps predictions to original sample points. Detailed [H2 protocol](docs/M1_H2_PROTOCOL.md). The first Colab artifacts, cache hashes, split and frozen prediction scores were independently verified; neural test detection trails XQRS. See [H2 review](docs/M1_H2_REVIEW.md). Checkpoints exist; neural inference was not rerun. No H1 prediction gating.
+
+### Google Colab: M2 / H4 beat classification
+
+[Open H4 beat-classification notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/05_beat_train.ipynb). Reuse the user-confirmed H2 dataset/experiment in the same Drive; exact cache and split verification before training. Compare morphology/RR CNN vs logistic regression on reference points, and both frozen XQRS and neural H2 localization cascades at 50ms. Export 128-d morphology embeddings for future H5. Actual H4 GPU training pending; clinical validation and real-time wearable applicability are not established. [H4 protocol](docs/M2_H4_PROTOCOL.md).
 
 ### Local deterministic checks
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "purpose": "h4_reference_centered_beat_research_pilot",
+  "dataset": "mitdb",
+  "version": "1.0.0",
+  "seed": 20261216,
+  "work_sampling_rate_hz": 250,
+  "pre_samples": 90,
+  "post_samples": 110,
+  "rr_context_intervals": 4,
+  "classes": ["N", "S", "V", "F", "P", "U"],
+  "cascade_tolerance_ms": 50,
+  "training": {
+    "epochs": 15,
+    "batch_size": 128,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "channels": 32,
+    "embedding_dim": 128
+  }
+}

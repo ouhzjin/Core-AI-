@@ -18,3 +18,6 @@ Each row associates an original sample interval, record/subject/split, original 
 
 ## M1b H2 record and scoring artifacts
 Cached native ECG in physical mV (original 360Hz coordinates), 250Hz work ECG, source reference indices and coarse label, source scoring mask and working training mask, ±20ms target. Each record has patient group, split, native lead/unit, sample count, annotation digest and excluded reference/time counts. Half-open masks separate unknown source intervals; predictions decoded from fused work probabilities then rationally mapped to native coordinates. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md).
+
+## M2 H4 beat and embedding artifacts
+Each beat row preserves record, patient group, split, lead, native sample and 360Hz rate, 250Hz center and half-open morphology interval, RR model features/masks, reference-centered flag and source mask fraction. Predictions contain six-class probabilities in fixed N/S/V/F/P/U order, with train-missing classes unavailable (zero probability); values are uncalibrated. Separate frozen XQRS/neural cascade scores include unmatched locations. H5 precursor stores 128-dimensional embedding arrays by split with aligned row index and SHA-256; no templates or clinical classification claimed yet.

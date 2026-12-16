@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "purpose": "h2_qrs_research_pilot",
+  "dataset": "mitdb",
+  "version": "1.0.0",
+  "seed": 20261216,
+  "source_sampling_rate_hz": 360,
+  "work_sampling_rate_hz": 250,
+  "seconds_per_record": 300,
+  "lead_index": 0,
+  "excluded_records": [
+    "207"
+  ],
+  "subject_split": {
+    "train": [
+      "100",
+      "103",
+      "104",
+      "105",
+      "108",
+      "111",
+      "112",
+      "113",
+      "117",
+      "119",
+      "121",
+      "122",
+      "123",
+      "124",
+      "200",
+      "201-202",
+      "208",
+      "209",
+      "212",
+      "213",
+      "214",
+      "215",
+      "217",
+      "220",
+      "221",
+      "223",
+      "228",
+      "230",
+      "232",
+      "234"
+    ],
+    "validation": [
+      "102",
+      "106",
+      "109",
+      "115",
+      "116",
+      "205",
+      "219",
+      "231"
+    ],
+    "test": [
+      "101",
+      "107",
+      "114",
+      "118",
+      "203",
+      "210",
+      "222",
+      "233"
+    ]
+  },
+  "window_seconds": 16,
+  "stride_seconds": 8,
+  "target_radius_ms": 20,
+  "edge_exclusion_ms": 500,
+  "ambiguous_annotation_exclusion_ms": 300,
+  "tolerances_ms": [
+    50,
+    150
+  ],
+  "validation_selection_tolerance_ms": 50,
+  "threshold_grid": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "refractory_ms": 200,
+  "training": {
+    "epochs": 12,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "channels": 32
+  }
+}

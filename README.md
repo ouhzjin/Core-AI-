@@ -30,6 +30,10 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 - All data and generated metrics/checkpoints stay under the dedicated Google Drive project. No experiment outputs in GitHub.
 - If training is interrupted, re-open with original dataset/run paths, enable RESUME and run all; a matching commit/config/dataset/environment is required. Do not overwrite a completed run.
 
+### Google Colab: M1b / H2 QRS localization
+
+[Open H2 QRS-training notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/03_qrs_train.ipynb). H1's first real experiment was reviewed; see [H1 findings](docs/M1_H1_REVIEW.md). H2 is separately trained on bounded MIT-BIH patient-held-out windows, compares to native XQRS at 50/150ms, fuses overlap probabilities and maps predictions to original sample points. Detailed [H2 protocol](docs/M1_H2_PROTOCOL.md). GPU/Drive execution and results pending. No H1 prediction gating.
+
 ### Local deterministic checks
 
 ```sh

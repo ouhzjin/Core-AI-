@@ -18,3 +18,6 @@ M0 streams bounded public record windows in Colab, and saves summary results on 
 ## M1 H1 approved public research source
 
 [BUT QDB v1.0.0](https://physionet.org/content/butqdb/1.0.0/) — DOI 10.13026/kah4-0w24; CC BY 4.0; 18 ambulatory recording sessions, 15 subjects, 1kHz single lead; expert consensus quality. Fixed 9/3/3 subject split, first three record-ID digits are subject identifier; all repeats stay together. Read bounded labelled ranges only, ECG only, no demographic file or accelerometer requested. Status: ingestion and split tooling implemented, actual Colab retrieval/training pending. Attribution and protocol: [M1_H1_PROTOCOL.md](M1_H1_PROTOCOL.md). Other datasets remain pending for H2 and external robustness.
+
+## M1b H2 source
+MIT-BIH 1.0.0 first 300s/native channel 0 for 47 of 48 public records; 207 excluded for this pilot, 201/202 grouped. Fixed 30/8/8 subject split; all exposed M0 records train only. No derived records mixed. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md). Ingestion implemented, actual Colab run pending.

@@ -22,3 +22,6 @@ Task availability masks are independent. M0 has reference beat coordinates and l
 ## M1 H1 — expert consensus quality labels
 
 BUT QDB v1.0.0 consensus 1/2/3 maps to H1 targets 0/1/2 (visible waveforms / QRS discernible only / unreliable QRS). Source class 0, unlabelled, mixed-class or non-finite windows are excluded from supervised targets and never interpreted as normal. Source label, original interval and task provenance are preserved. QRS/morphology suitability is only a source-defined proxy; rhythm usability and specific noise types are unknown. See [M1 H1 protocol](M1_H1_PROTOCOL.md).
+
+## M1b H2 reference labels
+All explicitly recognized reference beat symbols feed positive QRS locations (including paced/unclassifiable beats); other annotation symbols are not positive locations. Explicit source nonbeat codes (rhythm/quality changes, non-conducted P-wave, comments) are distinct from ambiguous or unsupported annotations locally masked. VF/flutter scope and record edges excluded per protocol. No H1 prediction removes H2 references, and no beat diagnosis inferred. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md).

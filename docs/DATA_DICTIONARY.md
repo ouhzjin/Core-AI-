@@ -15,3 +15,6 @@ M0 reads contiguous, finite windows only; non-finite values are explicitly rejec
 ## M1 quality window (research v1)
 
 Each row associates an original sample interval, record/subject/split, original units/lead, source consensus quality (1/2/3) and H1 class index (0/1/2) with a fixed 2,000-sample 250 Hz physical-mV window. All source intervals are 8 s at 1 kHz and 0-based half-open. Unlabelled/mixed/nonfinite samples are excluded, documented in sampling limitations; never filled with a clean class. Source annotation hashes, waveform artifact hash, split and sampling cap are saved in a dataset manifest, which is hashed again in the training run. Window probabilities are uncalibrated research scores, not standard clinical quality_intervals yet.
+
+## M1b H2 record and scoring artifacts
+Cached native ECG in physical mV (original 360Hz coordinates), 250Hz work ECG, source reference indices and coarse label, source scoring mask and working training mask, ±20ms target. Each record has patient group, split, native lead/unit, sample count, annotation digest and excluded reference/time counts. Half-open masks separate unknown source intervals; predictions decoded from fused work probabilities then rationally mapped to native coordinates. See [M1_H2_PROTOCOL.md](M1_H2_PROTOCOL.md).

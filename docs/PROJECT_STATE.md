@@ -1,7 +1,7 @@
-# Project state — M0–M3 H8 reviewed, M4 H9 ready
+# Project state — M0–M4 H9 reviewed, M4 H10 ready
 
 **Date:** 2026-12-17
-**Current milestone:** M4 — actual H8 reviewed and reproducibly verified; H9 selective review pilot tested locally on actual frozen inputs, ready for Colab. No clinical module acceptance.
+**Current milestone:** M4 — actual H9 reviewed and archived decisions/reports reproduced; H10 research statistics and internal schema tested on actual frozen inputs, ready for Colab. No clinical module acceptance.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -55,4 +55,11 @@
 
 - Validation-only scalar temperature and selection, score-only versus score + observed agreement with explicit unavailable states, null operating point, coverage, selective error, reference-total accepted-correct fractions and per-class/record reports. Existing H4/H6 holdouts exposed, not clinical risk. H7/H8 event candidates unchanged and always require review.
 - Actual frozen H2/H4/H6/H7/H8 local preflight complete: XQRS/H4 score+agreement test coverage 53.06%, selective error 1.09%, correct/reference 52.02%; learned H2/H4 57.24%, 1.48%, 52.88%. Both correctly retain zero S/18 and F/6 reference centers. H6 triple agreement 60.00% coverage, 8.64% selective error. H7/H8 flags do not confirm events.
-- 103 local tests discovered, 98 passed, 5 optional dependency tests skipped. H9 Colab run pending. [H9 protocol](M4_H9_PROTOCOL.md), `configs/m4_uncertainty.json`, `notebooks/09_uncertainty_pilot.ipynb`. H1 learned SQI integration, OOD, new independent data, H3, H4/H7/H8 improvements, research statistics/schema next; no clinical acceptance.
+- 103 local tests discovered, 98 passed, 5 optional dependency tests skipped. H9 actual Colab run verified, all four hashes and archived report/decision/evidence reconstruction confirmed. [H9 review](M4_H9_REVIEW.md). [H9 protocol](M4_H9_PROTOCOL.md), `configs/m4_uncertainty.json`, `notebooks/09_uncertainty_pilot.ipynb`. H1 learned SQI integration, OOD, new independent data, H3, H4/H7/H8 improvements, research statistics/schema next; no clinical acceptance.
+
+
+## M4 H10 statistics/internal structured output
+
+- Freeze H7/H8/H9. Actual H9 review reproduction, source-domain partitions, native stable beat/candidate/tile IDs, per-method deterministic counts, available/referred/unknown denominators, adjacent RR proxies and 60s trends, candidate time fractions. JSON Schema + semantic invariants and CSV view; only observed actual cascade/continuous paths, no evaluation-only reference fields. Not full-record clinical report or FHIR/DICOM.
+- Actual input preflight verified 104 scopes. MITDB test 3130/2967 observed XQRS/H2, 1654/1688 gated; 92/78 pattern candidates. AFDB selected test excerpts each 12h RR/waveform/fusion candidate 27045/19140/14505 s. No clinical acceptance or synchronized cross-dataset fusion.
+- 119 tests, 114 passed and 5 skipped. H10 Colab pending. [H10 protocol](M4_H10_PROTOCOL.md), `configs/m4_statistics.json`, `notebooks/10_statistics_export.ipynb`, `schemas/research_bundle_v0.1.json`. H3, H1/H5 synchronized integration, clinical HRV, full long-record/wearable independent testing and shared multitask training remain pending.

@@ -45,3 +45,8 @@ S/V_BIGEMINY and S/V_TRIGEMINY are observed periodic chains of coarse S/V and N 
 ## M4 H9 — uncertainty flags are not labels
 
 `passes_research_gate` is a selective review comparator, not diagnosis, ground truth, confirmation, or safety guarantee. A null threshold means no validation operating point. Missing prediction or alternate evidence is explicitly referred, not relabeled N/negative; retrospective source-mask scope does not substitute for learned quality. All H7/H8 candidates remain `requires_review=true`, `auto_confirm_allowed=false` regardless of score.
+
+
+## M4 H10 — statistics terminology
+
+Observed center counts and class fractions are candidate statistics, not verified heartbeats or PAC/PVC burden. H7 no-candidate is not normal; unavailable time is never mapped to negative. Retrospective source-mask exclusion is not acquisition missingness or learned SQI. H8 spans are member evidence; review-only, never clinical event confirmation. Internal schema v0.1 not a clinical interoperability standard.

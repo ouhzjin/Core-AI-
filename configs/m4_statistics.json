@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h10_statistics_and_structured_review_output",
+  "h9": {
+    "run_id": "m4_h9_20261217T015805Z_8cdd51d6",
+    "metrics_sha256": "bf9a3b3a22d149b0babd37032c1a44de771418ec48fb0cac068940ca7b39c944",
+    "git_commit": "4d37027b321c5ddf4caac4ae078aa39983706e0b42bc26d1e0ac7644c76c2293"
+  },
+  "rr_min_seconds": 0.2,
+  "rr_max_seconds": 3.0,
+  "trend_seconds": 60
+}

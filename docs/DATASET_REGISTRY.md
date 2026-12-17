@@ -32,3 +32,8 @@ H8 reuses existing MIT-BIH 1.0.0 H2/H4 cache with original patient split and sou
 ## M4 H9 frozen-output scope
 
 No new dataset. Reuse exact frozen MIT-BIH H2/H4 and AFDB H6/H7 artifacts, and H8 coarse pattern proxies; metrics hash pins in `configs/m4_uncertainty.json`. Separate datasets and record identities; validation-only calibration and gate choice, previously exposed test splits for descriptive evaluation. No wearable external validation or independent OOD claim.
+
+
+## M4 H10 frozen export scope
+
+No corpus addition; H10 uses exact H7/H8/H9 archives and previous exposed holdouts, separates MIT-BIH bounded prefixes and AFDB bounded continuous excerpts. Source annotation mask used only for retrospective statistics, not claimed as synchronized learned quality output. No novel independent or wearable validation.

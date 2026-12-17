@@ -56,7 +56,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M4 / H9 uncertainty and review pilot
 
-[Open H9 uncertainty notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/09_uncertainty_pilot.ipynb). CPU, frozen H2/H4/H6/H7/H8, no neural retraining. Fit validation-only temperature scalars, compare calibrated score and cross-model agreement policies, expose selective error/coverage and missed beats per class/record, propagate evidence review flags to unchanged H7/H8 candidates. No independence, clinical acceptance or auto-confirmation. Local preflight on actual artifacts complete; cloud run pending. [H9 protocol](docs/M4_H9_PROTOCOL.md).
+[Open H9 uncertainty notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/09_uncertainty_pilot.ipynb). CPU, frozen H2/H4/H6/H7/H8, no neural retraining. Fit validation-only temperature scalars, compare calibrated score and cross-model agreement policies, expose selective error/coverage and missed beats per class/record, propagate evidence review flags to unchanged H7/H8 candidates. No independence, clinical acceptance or auto-confirmation. Actual cloud run verified; no clinical acceptance. [H9 protocol](docs/M4_H9_PROTOCOL.md), [H9 review](docs/M4_H9_REVIEW.md).
+
+### Google Colab: M4 / H10 statistics and internal structured export
+
+[Open H10 statistics notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/10_statistics_export.ipynb). CPU, frozen H7/H8/H9, independently reconstruct H9 archived decision/report and evidence flags; native-coordinate, per-method observed center/candidate/time statistics, adjacency RR proxy, explicit source scope and unavailable intervals; internal versioned JSON Schema, linked evidence, flattened CSV. Local actual-artifact preflight passed 104 scopes; Colab pending. Review-only, separate datasets, not full-record clinical burden or interoperability standard. [H10 protocol](docs/M4_H10_PROTOCOL.md).
 
 ### Local deterministic checks
 

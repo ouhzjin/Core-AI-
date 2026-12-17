@@ -1,0 +1,1283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core-AI internal research candidate bundle v0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "purpose": {
+      "const": "research_only_review_candidates"
+    },
+    "git_commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream_runs": {
+      "type": "object",
+      "properties": {
+        "h2": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "h4": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "h6": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "h7": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "h8": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "h9": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metrics_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "run_id",
+            "metrics_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "h2",
+        "h4",
+        "h6",
+        "h7",
+        "h8",
+        "h9"
+      ],
+      "additionalProperties": false
+    },
+    "requires_review": {
+      "const": true
+    },
+    "auto_confirm_allowed": {
+      "const": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "purpose",
+    "git_commit",
+    "upstream_runs",
+    "requires_review",
+    "auto_confirm_allowed",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "fraction": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "rr": {
+      "type": "object",
+      "properties": {
+        "pair_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rr_sum_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rr_mean_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mean_rate_bpm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_observed_pair_rate_bpm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_observed_pair_rate_bpm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pair_count",
+        "rr_sum_samples",
+        "rr_mean_ms",
+        "mean_rate_bpm",
+        "min_observed_pair_rate_bpm",
+        "max_observed_pair_rate_bpm"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "passes_research_gate": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "passes_research_gate",
+        "reasons"
+      ],
+      "additionalProperties": false
+    },
+    "beat": {
+      "type": "object",
+      "properties": {
+        "beat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "predicted_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "P",
+                "U"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "in_scope": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "raw_probability": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 6,
+              "maxItems": 6
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternate_sample": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternate_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "P",
+                "U"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreement": {
+          "type": "boolean"
+        },
+        "policies": {
+          "type": "object",
+          "properties": {
+            "score_only": {
+              "$ref": "#/$defs/policy"
+            },
+            "score_and_agreement": {
+              "$ref": "#/$defs/policy"
+            }
+          },
+          "required": [
+            "score_only",
+            "score_and_agreement"
+          ],
+          "additionalProperties": false
+        },
+        "requires_review": {
+          "const": true
+        },
+        "auto_confirm_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "beat_id",
+        "source_sample",
+        "predicted_class",
+        "in_scope",
+        "available",
+        "raw_probability",
+        "raw_confidence",
+        "confidence",
+        "alternate_sample",
+        "alternate_class",
+        "agreement",
+        "policies",
+        "requires_review",
+        "auto_confirm_allowed"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "AFIB_CANDIDATE",
+            "S_BIGEMINY",
+            "S_TRIGEMINY",
+            "S_PAIR",
+            "S_TRIPLET",
+            "S_RUN_4PLUS",
+            "V_BIGEMINY",
+            "V_TRIGEMINY",
+            "V_PAIR",
+            "V_TRIPLET",
+            "V_RUN_4PLUS"
+          ]
+        },
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "member_beat_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tile_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onset_censored": {
+          "type": "boolean"
+        },
+        "offset_censored": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requires_review": {
+          "const": true
+        },
+        "auto_confirm_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "event_id",
+        "kind",
+        "start_sample",
+        "end_sample",
+        "member_beat_ids",
+        "tile_ids",
+        "onset_censored",
+        "offset_censored",
+        "review_reasons",
+        "requires_review",
+        "auto_confirm_allowed"
+      ],
+      "additionalProperties": false
+    },
+    "tile": {
+      "type": "object",
+      "properties": {
+        "tile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "candidate",
+            "no_candidate",
+            "unavailable"
+          ]
+        },
+        "raw_score": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "tile_id",
+        "start_sample",
+        "end_sample",
+        "state",
+        "raw_score"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "reference_scope_included",
+            "reference_scope_excluded"
+          ]
+        }
+      },
+      "required": [
+        "start_sample",
+        "end_sample",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "beat_statistics": {
+      "type": "object",
+      "properties": {
+        "source_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_scope_included_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_scope_excluded_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_centers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "class_available": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern_candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern_unique_member_beats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern_extra_review_flags": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rr_adjacent_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state_counts": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded_scope": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unavailable_class": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "referred_class": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "passed",
+            "excluded_scope",
+            "unavailable_class",
+            "referred_class"
+          ],
+          "additionalProperties": false
+        },
+        "class_counts": {
+          "type": "object",
+          "properties": {
+            "N": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "S": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "V": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "F": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "P": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "U": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "N",
+            "S",
+            "V",
+            "F",
+            "P",
+            "U"
+          ],
+          "additionalProperties": false
+        },
+        "gate_class_counts": {
+          "type": "object",
+          "properties": {
+            "N": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "S": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "V": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "F": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "P": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "U": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "N",
+            "S",
+            "V",
+            "F",
+            "P",
+            "U"
+          ],
+          "additionalProperties": false
+        },
+        "gate_coverage": {
+          "$ref": "#/$defs/fraction"
+        },
+        "coarse_S_fraction_available": {
+          "$ref": "#/$defs/fraction"
+        },
+        "coarse_V_fraction_available": {
+          "$ref": "#/$defs/fraction"
+        },
+        "coarse_S_fraction_gated": {
+          "$ref": "#/$defs/fraction"
+        },
+        "coarse_V_fraction_gated": {
+          "$ref": "#/$defs/fraction"
+        },
+        "pattern_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "rr_exclusion_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "rr_observed": {
+          "$ref": "#/$defs/rr"
+        },
+        "rr_gated_adjacent": {
+          "$ref": "#/$defs/rr"
+        },
+        "trend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_sample": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "all_observed": {
+                "$ref": "#/$defs/rr"
+              },
+              "gated_adjacent": {
+                "$ref": "#/$defs/rr"
+              }
+            },
+            "required": [
+              "start_sample",
+              "end_sample",
+              "all_observed",
+              "gated_adjacent"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "source_samples",
+        "source_scope_included_samples",
+        "source_scope_excluded_samples",
+        "observed_centers",
+        "class_available",
+        "pattern_candidates",
+        "pattern_unique_member_beats",
+        "pattern_extra_review_flags",
+        "rr_adjacent_pairs",
+        "state_counts",
+        "class_counts",
+        "gate_class_counts",
+        "gate_coverage",
+        "coarse_S_fraction_available",
+        "coarse_V_fraction_available",
+        "coarse_S_fraction_gated",
+        "coarse_V_fraction_gated",
+        "pattern_counts",
+        "rr_exclusion_counts",
+        "rr_observed",
+        "rr_gated_adjacent",
+        "trend"
+      ],
+      "additionalProperties": false
+    },
+    "rhythm_statistics": {
+      "type": "object",
+      "properties": {
+        "source_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "no_candidate_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "method_available_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extra_review_flags": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "censored_candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_fraction_available": {
+          "$ref": "#/$defs/fraction"
+        },
+        "candidate_fraction_observed": {
+          "$ref": "#/$defs/fraction"
+        },
+        "source_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "candidate_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unavailable_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "source_samples",
+        "candidate_samples",
+        "no_candidate_samples",
+        "unavailable_samples",
+        "method_available_samples",
+        "event_candidates",
+        "extra_review_flags",
+        "censored_candidates",
+        "candidate_fraction_available",
+        "candidate_fraction_observed",
+        "source_seconds",
+        "candidate_seconds",
+        "unavailable_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset": {
+          "enum": [
+            "mitdb",
+            "afdb"
+          ]
+        },
+        "split": {
+          "enum": [
+            "validation",
+            "test"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "xqrs_h4",
+            "neural_h4",
+            "rr_logistic",
+            "waveform",
+            "fusion"
+          ]
+        },
+        "excerpt_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_fs_hz": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "enum": [
+            "bounded_record_prefix",
+            "bounded_contiguous_excerpt"
+          ]
+        },
+        "requires_review": {
+          "const": true
+        },
+        "auto_confirm_allowed": {
+          "const": false
+        },
+        "rule": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enter": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "exit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "min_on_tiles": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id",
+            "enter",
+            "exit",
+            "min_on_tiles"
+          ],
+          "additionalProperties": false
+        },
+        "quality_scope_intervals": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scope"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "beats": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/beat"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rhythm_tiles": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tile"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "task_availability": {
+          "type": "object",
+          "properties": {
+            "beats": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quality": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rhythm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "delineation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "templates": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clinical_hrv": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "beats",
+            "quality",
+            "rhythm",
+            "delineation",
+            "templates",
+            "clinical_hrv"
+          ],
+          "additionalProperties": false
+        },
+        "statistics": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/beat_statistics"
+            },
+            {
+              "$ref": "#/$defs/rhythm_statistics"
+            }
+          ]
+        }
+      },
+      "required": [
+        "scope_id",
+        "dataset",
+        "split",
+        "record_id",
+        "record_group",
+        "method",
+        "excerpt_index",
+        "source_fs_hz",
+        "lead",
+        "source_unit",
+        "start_sample",
+        "end_sample",
+        "scope",
+        "requires_review",
+        "auto_confirm_allowed",
+        "quality_scope_intervals",
+        "beats",
+        "rhythm_tiles",
+        "events",
+        "task_availability",
+        "statistics"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dataset": {
+                "const": "mitdb"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "xqrs_h4",
+                  "neural_h4"
+                ]
+              },
+              "beats": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/beat"
+                }
+              },
+              "rhythm_tiles": {
+                "type": "null"
+              },
+              "quality_scope_intervals": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/scope"
+                }
+              },
+              "excerpt_index": {
+                "type": "null"
+              },
+              "statistics": {
+                "$ref": "#/$defs/beat_statistics"
+              },
+              "scope": {
+                "const": "bounded_record_prefix"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/event"
+                    },
+                    {
+                      "properties": {
+                        "tile_ids": {
+                          "type": "null"
+                        },
+                        "member_beat_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "rule"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "method": {
+                "enum": [
+                  "rr_logistic",
+                  "waveform",
+                  "fusion"
+                ]
+              },
+              "beats": {
+                "type": "null"
+              },
+              "rhythm_tiles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/tile"
+                }
+              },
+              "quality_scope_intervals": {
+                "type": "null"
+              },
+              "excerpt_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "statistics": {
+                "$ref": "#/$defs/rhythm_statistics"
+              },
+              "scope": {
+                "const": "bounded_contiguous_excerpt"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/event"
+                    },
+                    {
+                      "properties": {
+                        "kind": {
+                          "const": "AFIB_CANDIDATE"
+                        },
+                        "member_beat_ids": {
+                          "type": "null"
+                        },
+                        "tile_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

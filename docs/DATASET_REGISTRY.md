@@ -37,3 +37,8 @@ No new dataset. Reuse exact frozen MIT-BIH H2/H4 and AFDB H6/H7 artifacts, and H
 ## M4 H10 frozen export scope
 
 No corpus addition; H10 uses exact H7/H8/H9 archives and previous exposed holdouts, separates MIT-BIH bounded prefixes and AFDB bounded continuous excerpts. Source annotation mask used only for retrospective statistics, not claimed as synchronized learned quality output. No novel independent or wearable validation.
+
+
+## H3_DATA approved bounded research source
+
+[LUDB v1.0.1](https://physionet.org/content/ludb/1.0.1/), DOI 10.13026/eegm-h675, ODC Attribution v1.0. Source README reports 200 ten-second 500 Hz 12-lead recordings from 200 subjects; read only lead II and .ii manual landmarks, native coordinates, fixed 140/30/30 source-record/subject split. Keep raw markers/unmatched, not negatives. No merged datasets, no diagnostic labels/demographics persisted; static recordings not wearable/long-term validation. Colab actual retrieval pending. [Protocol](M4_H3_DATA_PROTOCOL.md).

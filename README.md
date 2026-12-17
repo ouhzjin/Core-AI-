@@ -60,7 +60,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M4 / H10 statistics and internal structured export
 
-[Open H10 statistics notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/10_statistics_export.ipynb). CPU, frozen H7/H8/H9, independently reconstruct H9 archived decision/report and evidence flags; native-coordinate, per-method observed center/candidate/time statistics, adjacency RR proxy, explicit source scope and unavailable intervals; internal versioned JSON Schema, linked evidence, flattened CSV. Local actual-artifact preflight passed 104 scopes; Colab pending. Review-only, separate datasets, not full-record clinical burden or interoperability standard. [H10 protocol](docs/M4_H10_PROTOCOL.md).
+[Open H10 statistics notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/10_statistics_export.ipynb). CPU, frozen H7/H8/H9, independently reconstruct H9 archived decision/report and evidence flags; native-coordinate, per-method observed center/candidate/time statistics, adjacency RR proxy, explicit source scope and unavailable intervals; internal versioned JSON Schema, linked evidence, flattened CSV. Actual cloud run reviewed; all 104 scope statistics and CSV reproduced. Review-only, separate datasets, not full-record clinical burden or interoperability standard. [H10 protocol](docs/M4_H10_PROTOCOL.md).
+
+### Google Colab: permanent workbench (recommended)
+
+[Open ECG Core AI Workbench](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/ECG_Core_AI_WORKBENCH.ipynb). Save one copy to Drive and retain the same notebook. Initialize once per active runtime; sync GitHub and show progress; execute only explicitly released next task. Reviewed history is read-only notes, and complete/unreviewed or failed runs block duplicate execution. Next H3_DATA CPU source audit, then H3 training after review. [Workbench protocol](docs/WORKBENCH.md), [H3 data protocol](docs/M4_H3_DATA_PROTOCOL.md), [H10 review](docs/M4_H10_REVIEW.md).
 
 ### Local deterministic checks
 

@@ -50,3 +50,8 @@ S/V_BIGEMINY and S/V_TRIGEMINY are observed periodic chains of coarse S/V and N 
 ## M4 H10 — statistics terminology
 
 Observed center counts and class fractions are candidate statistics, not verified heartbeats or PAC/PVC burden. H7 no-candidate is not normal; unavailable time is never mapped to negative. Retrospective source-mask exclusion is not acquisition missingness or learned SQI. H8 spans are member evidence; review-only, never clinical event confirmation. Internal schema v0.1 not a clinical interoperability standard.
+
+
+## H3_DATA LUDB landmarks
+
+In version 1.0.1 channel-specific manual annotation, p/N/t denote P/QRS/T peak landmarks, not heartbeat class labels. Immediate ordered '(' + peak + ')' triplets provide exact native onset/peak/offset points; unmatched symbols preserved, not imputed or mapped to background. No automatic clinical measurements; data audit before labels/training.

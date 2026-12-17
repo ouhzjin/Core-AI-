@@ -1,7 +1,7 @@
-# Project state — M0–M4 H9 reviewed, M4 H10 ready
+# Project state — M0–M4 H10 reviewed, permanent workbench and H3_DATA ready
 
 **Date:** 2026-12-17
-**Current milestone:** M4 — actual H9 reviewed and archived decisions/reports reproduced; H10 research statistics and internal schema tested on actual frozen inputs, ready for Colab. No clinical module acceptance.
+**Current milestone:** M4 — actual H10 cloud structured output and all scope statistics reproduced; permanent Colab workbench and H3 data audit ready. No clinical module acceptance.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -62,4 +62,11 @@
 
 - Freeze H7/H8/H9. Actual H9 review reproduction, source-domain partitions, native stable beat/candidate/tile IDs, per-method deterministic counts, available/referred/unknown denominators, adjacent RR proxies and 60s trends, candidate time fractions. JSON Schema + semantic invariants and CSV view; only observed actual cascade/continuous paths, no evaluation-only reference fields. Not full-record clinical report or FHIR/DICOM.
 - Actual input preflight verified 104 scopes. MITDB test 3130/2967 observed XQRS/H2, 1654/1688 gated; 92/78 pattern candidates. AFDB selected test excerpts each 12h RR/waveform/fusion candidate 27045/19140/14505 s. No clinical acceptance or synchronized cross-dataset fusion.
-- 119 tests, 114 passed and 5 skipped. H10 Colab pending. [H10 protocol](M4_H10_PROTOCOL.md), `configs/m4_statistics.json`, `notebooks/10_statistics_export.ipynb`, `schemas/research_bundle_v0.1.json`. H3, H1/H5 synchronized integration, clinical HRV, full long-record/wearable independent testing and shared multitask training remain pending.
+- 119 tests, 114 passed and 5 skipped. H10 actual Colab run reviewed: 2/2 artifacts, 104 scope stats and exact CSV reproduction. [H10 review](M4_H10_REVIEW.md). [H10 protocol](M4_H10_PROTOCOL.md), `configs/m4_statistics.json`, `notebooks/10_statistics_export.ipynb`, `schemas/research_bundle_v0.1.json`. H3, H1/H5 synchronized integration, clinical HRV, full long-record/wearable independent testing and shared multitask training remain pending.
+
+
+## Permanent workbench and H3 data audit
+
+- One persistent user Drive Notebook `notebooks/ECG_Core_AI_WORKBENCH.ipynb`; registry-driven pulled task plan, historical records read-only, automatic completion/hash checks, explicit one-stage execution and best-effort lock. No authorization bypass; new runtime may require mount. All daily execution transitions to this entry; prior notebooks preserved.
+- H3_DATA ready: new LUDB 1.0.1 manual lead-II source audit, 200 reported subjects/records, fixed 140/30/30 split, native 500 Hz, exact manual onset/peak/offset triples and explicit unmatched markers, no demographics or source diagnosis persisted. No real source retrieval or training yet; only synthetic/fake-reader tests. H3_TRAIN planned after actual data audit. [H3 protocol](M4_H3_DATA_PROTOCOL.md), [workbench](WORKBENCH.md).
+- 135 local tests: 130 passed, 5 optional dependency skips. Actual live workbench pending. No clinical acceptance.

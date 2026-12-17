@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "history": [
+    {
+      "id": "M0",
+      "run_id": null,
+      "note": "环境和小样本 smoke 已复核；不是训练或临床验收。"
+    },
+    {
+      "id": "H1",
+      "run_id": "m1_h1_20261216T072620Z_926efcc4",
+      "note": "质判基线已复核；少量受试者，性能待优化。"
+    },
+    {
+      "id": "H2",
+      "run_id": "m1_h2_20261216T083415Z_4c68b91e",
+      "note": "心拍定位基线已复核；XQRS 与学习定位分开保留。"
+    },
+    {
+      "id": "H4",
+      "run_id": "m2_h4_20261216T100316Z_70c154cc",
+      "note": "心拍分类基线已复核；少数类别和室性精度待优化。"
+    },
+    {
+      "id": "H5",
+      "run_id": "m2_h5_20261216T101829Z_e03cea9e",
+      "note": "形态模板基线已复核；禁止自动改类。"
+    },
+    {
+      "id": "H6",
+      "run_id": "m3_h6_20261216T103633Z_369b97a1",
+      "note": "30 秒节律窗口基线已复核。"
+    },
+    {
+      "id": "H7",
+      "run_id": "m3_h7_20261216T110221Z_6107858c",
+      "note": "连续节律候选已复核；事件性能仍不足。"
+    },
+    {
+      "id": "H8",
+      "run_id": "m3_h8_20261217T014913Z_ef6f140d",
+      "note": "联律候选规则及代理参考评估已复核。"
+    },
+    {
+      "id": "H9",
+      "run_id": "m4_h9_20261217T015805Z_8cdd51d6",
+      "note": "校准和拒判基线已复核；覆盖率和少数类待优化。"
+    },
+    {
+      "id": "H10",
+      "run_id": "m4_h10_20261217T022755Z_44499265",
+      "note": "统计和内部结构输出 104 个分析单元已完整复算；JSON/CSV 校验通过。工程闭环，非临床验收。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "H3_DATA",
+      "state": "ready",
+      "prefix": "m4_h3_data_",
+      "requires": [
+        "H10"
+      ],
+      "device": "cpu",
+      "required_artifacts": [
+        "lead_ii_signals.npz",
+        "dataset_manifest.json"
+      ],
+      "required_paths": [
+        "{repo}/configs/m4_h3_ludb_data.json"
+      ],
+      "commands": [
+        [
+          "-m",
+          "ecg_core.data.ludb_delineation",
+          "--config",
+          "{repo}/configs/m4_h3_ludb_data.json",
+          "--run-dir",
+          "{run_dir}"
+        ]
+      ],
+      "note": "H3 第一步：LUDB v1.0.1 导联 II 的 200 份短记录与手工 P/QRS/T 波界标注审计；CPU，无模型训练。确认标注、缺失和患者划分后再训练。"
+    },
+    {
+      "id": "H3_TRAIN",
+      "state": "planned",
+      "requires": [
+        "H3_DATA"
+      ],
+      "note": "待 H3_DATA 实际审核通过后发布波形界定训练，不提前将未知标注当负例。"
+    }
+  ]
+}

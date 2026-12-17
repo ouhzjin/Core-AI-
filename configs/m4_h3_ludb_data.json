@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h3_ludb_lead_ii_manual_delineation_data_audit",
+  "dataset": "ludb",
+  "version": "1.0.1",
+  "pn_dir": "ludb/1.0.1/data",
+  "lead": "ii",
+  "annotation_extension": "ii",
+  "source_fs_hz": 500,
+  "source_samples": 5000,
+  "record_ids": {"start": 1, "end_inclusive": 200},
+  "split_salt": "core-ai-h3-ludb-20261217-v1",
+  "split_counts": {"train": 140, "validation": 30, "test": 30}
+}

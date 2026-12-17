@@ -1,7 +1,7 @@
-# Project state — M0–M3 H7 pilots reviewed, H8 ready
+# Project state — M0–M3 H8 reviewed, M4 H9 ready
 
 **Date:** 2026-12-17
-**Current milestone:** M3 — actual H7 reviewed; H8 coarse beat pattern pilot tested on actual frozen inputs locally, ready for Colab. No clinical module acceptance.
+**Current milestone:** M4 — actual H8 reviewed and reproducibly verified; H9 selective review pilot tested locally on actual frozen inputs, ready for Colab. No clinical module acceptance.
 **Clinical status:** research prototype only; no validated clinical performance or clinical deployment.
 
 ## M0 actual cloud execution
@@ -47,5 +47,12 @@
 ## M3 H8 pattern candidate pilot
 
 - Deterministic coarse N/S/V pattern engine, observed bigeminy/trigeminy, pair/triplet/4+ run, explicit gap/score/unsupported-class barriers, exact-evidence and relaxed one-to-one matching, coverage, stable evidence beat IDs. Fixed gates argmax and 0.7; no auto confirmation or clinical labels.
-- Actual H2/H4 authorized cached artifacts used in local preflight: 161/33/36 reference-derived pattern events train/val/test; no S patterns in val/test, 3 test records with reference patterns. Test strict micro F1 argmax oracle logistic 18.52%, oracle neural 32.26%, XQRS/H4 25.00%, neural H2/H4 22.81%. No tuning on results; not accepted. Cloud run pending.
-- 89 local tests discovered, 84 passed, 5 skipped (Torch/WFDB unavailable). [H8 protocol](M3_H8_PROTOCOL.md), `configs/m3_patterns.json`, `notebooks/08_pattern_pilot.ipynb`. H3, H4/H7 improvement, H9, statistics/schema, full-record/external/wearable validation remain pending.
+- Actual H2/H4 authorized cached artifacts used in local preflight: 161/33/36 reference-derived pattern events train/val/test; no S patterns in val/test, 3 test records with reference patterns. Test strict micro F1 argmax oracle logistic 18.52%, oracle neural 32.26%, XQRS/H4 25.00%, neural H2/H4 22.81%. No tuning on results; not accepted. Actual cloud run verified: 19/19 artifact hashes and all reports independently reproduced. [H8 review](M3_H8_REVIEW.md).
+- 89 prior local tests discovered, 84 passed, 5 skipped (Torch/WFDB unavailable). [H8 protocol](M3_H8_PROTOCOL.md), `configs/m3_patterns.json`, `notebooks/08_pattern_pilot.ipynb`. H3, H4/H7 improvement, statistics/schema, full-record/external/wearable validation remain pending.
+
+
+## M4 H9 selective review pilot
+
+- Validation-only scalar temperature and selection, score-only versus score + observed agreement with explicit unavailable states, null operating point, coverage, selective error, reference-total accepted-correct fractions and per-class/record reports. Existing H4/H6 holdouts exposed, not clinical risk. H7/H8 event candidates unchanged and always require review.
+- Actual frozen H2/H4/H6/H7/H8 local preflight complete: XQRS/H4 score+agreement test coverage 53.06%, selective error 1.09%, correct/reference 52.02%; learned H2/H4 57.24%, 1.48%, 52.88%. Both correctly retain zero S/18 and F/6 reference centers. H6 triple agreement 60.00% coverage, 8.64% selective error. H7/H8 flags do not confirm events.
+- 103 local tests discovered, 98 passed, 5 optional dependency tests skipped. H9 Colab run pending. [H9 protocol](M4_H9_PROTOCOL.md), `configs/m4_uncertainty.json`, `notebooks/09_uncertainty_pilot.ipynb`. H1 learned SQI integration, OOD, new independent data, H3, H4/H7/H8 improvements, research statistics/schema next; no clinical acceptance.

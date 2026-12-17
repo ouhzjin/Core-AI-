@@ -27,3 +27,8 @@ MIT-BIH 1.0.0 first 300s/native channel 0 for 47 of 48 public records; 207 exclu
 [MIT-BIH Atrial Fibrillation Database v1.0.0](https://physionet.org/content/afdb/1.0.0/), DOI 10.13026/C2MW2D, ODC Attribution v1.0. Source rhythm .atr; 25 records, 23 with signals. Exclude 00735/03665 annotation-only and 04043/08405/08434 known missing ECG blocks. Use 20 fixed record groups 12/4/4 (patient identity not verified). Source 250 Hz channel 0; pure aligned 30s windows; no .qrs/.qrsc labels, no mixed-dataset training or claims of overlap-free subjects. Actual H6 ingestion reviewed, 1,236 pure windows; H7 reuses fixed record groups and source annotations, adding 24 hours of contiguous excerpts. Actual H7 24-hour excerpt run reviewed; H7 not independent external evidence. [H6 protocol](M3_H6_PROTOCOL.md).
 
 H8 reuses existing MIT-BIH 1.0.0 H2/H4 cache with original patient split and source mask; reference patterns derived from coarse beat annotations, not physician event annotations. No new corpus or training. Local actual-input preflight done.
+
+
+## M4 H9 frozen-output scope
+
+No new dataset. Reuse exact frozen MIT-BIH H2/H4 and AFDB H6/H7 artifacts, and H8 coarse pattern proxies; metrics hash pins in `configs/m4_uncertainty.json`. Separate datasets and record identities; validation-only calibration and gate choice, previously exposed test splits for descriptive evaluation. No wearable external validation or independent OOD claim.

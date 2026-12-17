@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h9_selective_review_research_pilot",
+  "runs": {
+    "h2": {
+      "run_id": "m1_h2_20261216T083415Z_4c68b91e",
+      "metrics_sha256": "f4cd1efc3941f40ba0107ebe267a0e5ce6f985133fcb5b5047a02038722309a0"
+    },
+    "h4": {
+      "run_id": "m2_h4_20261216T100316Z_70c154cc",
+      "metrics_sha256": "a9762ec7d8056d4f558cab82f6f89fb10073b8de39831688e87ad3dbf1ccb2ab"
+    },
+    "h6": {
+      "run_id": "m3_h6_20261216T103633Z_369b97a1",
+      "metrics_sha256": "8e3b523c3348b92fc945561b93673d45f8eb2d5792d44ecc00439122ce53b542"
+    },
+    "h7": {
+      "run_id": "m3_h7_20261216T110221Z_6107858c",
+      "metrics_sha256": "9c28cc5e0d3c25097e6ba8c009b25e321fedacae830a5643d3d4a11a867252d2"
+    },
+    "h8": {
+      "run_id": "m3_h8_20261217T014913Z_ef6f140d",
+      "metrics_sha256": "0280d0ff4c4c5575764f9847a5026b5aa08560cd747f047c9bc42b3f4fc8e0f8"
+    }
+  },
+  "temperature_bounds": [
+    0.25,
+    4.0
+  ],
+  "thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "max_selective_error": 0.1,
+  "min_coverage": 0.2,
+  "min_accepted": 30,
+  "matching_tolerance_ms": 50
+}

@@ -40,3 +40,8 @@ H7 predicted tiles are AF candidate / no AF candidate / unavailable (null), not 
 ## M3 H8 — coarse pattern candidates
 
 S/V_BIGEMINY and S/V_TRIGEMINY are observed periodic chains of coarse S/V and N (N not sinus); at least three identical ectopic anchors with one/two N between. S/V_PAIR, TRIPLET, RUN_4PLUS are observed maximal consecutive homogeneous coarse runs, not confirmed clinical arrhythmias. F/P/U/missing/gate/mask/long observed RR break adjacency; edge censor flags preserved. S/V include heterogeneous source ectopic/escape subtypes; do not infer PAC/PVC or VT/SVT. Reference derives same rules from annotated beat categories, not independently annotated events. See [H8 protocol](M3_H8_PROTOCOL.md).
+
+
+## M4 H9 — uncertainty flags are not labels
+
+`passes_research_gate` is a selective review comparator, not diagnosis, ground truth, confirmation, or safety guarantee. A null threshold means no validation operating point. Missing prediction or alternate evidence is explicitly referred, not relabeled N/negative; retrospective source-mask scope does not substitute for learned quality. All H7/H8 candidates remain `requires_review=true`, `auto_confirm_allowed=false` regardless of score.

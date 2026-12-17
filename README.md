@@ -52,7 +52,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M3 / H8 coarse beat pattern pilot
 
-[Open H8 pattern notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/08_pattern_pilot.ipynb). Reuse actual H2/H4 artifacts on CPU; detect observed coarse S/V bigeminy/trigeminy, consecutive pairs/triplets/4+ runs with explicit barrier/coverage and one-to-one strict and relaxed reference-proxy scoring. Fixed score gates, stable linked beat identities, no auto confirmation, no VT/SVT or clinical PAC/PVC claims. Actual local cache preflight complete; Colab run pending. [H8 protocol](docs/M3_H8_PROTOCOL.md).
+[Open H8 pattern notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/08_pattern_pilot.ipynb). Reuse actual H2/H4 artifacts on CPU; detect observed coarse S/V bigeminy/trigeminy, consecutive pairs/triplets/4+ runs with explicit barrier/coverage and one-to-one strict and relaxed reference-proxy scoring. Fixed score gates, stable linked beat identities, no auto confirmation, no VT/SVT or clinical PAC/PVC claims. Actual H8 cloud artifact review complete; all 19 hashed outputs exactly reproduced, performance not accepted. [H8 protocol](docs/M3_H8_PROTOCOL.md), [H8 review](docs/M3_H8_REVIEW.md).
+
+### Google Colab: M4 / H9 uncertainty and review pilot
+
+[Open H9 uncertainty notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/09_uncertainty_pilot.ipynb). CPU, frozen H2/H4/H6/H7/H8, no neural retraining. Fit validation-only temperature scalars, compare calibrated score and cross-model agreement policies, expose selective error/coverage and missed beats per class/record, propagate evidence review flags to unchanged H7/H8 candidates. No independence, clinical acceptance or auto-confirmation. Local preflight on actual artifacts complete; cloud run pending. [H9 protocol](docs/M4_H9_PROTOCOL.md).
 
 ### Local deterministic checks
 

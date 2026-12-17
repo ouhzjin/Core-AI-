@@ -36,3 +36,7 @@ AFDB .atr '+' marker '(AFIB' maps to AFIB=1 and '(N' maps to OTHER_RHYTHM_N=0 (s
 ## M3 H7 — AF candidate intervals
 
 H7 predicted tiles are AF candidate / no AF candidate / unavailable (null), not confirmed clinical rhythms. Decode without reference; explicit native half-open interval candidate with requires_review=true and per-edge censoring. Reference '(AFIB' and '(N' scored only after prediction; AFL/J/unknown not negatives, their candidate time reported separately. Reference masks clip predicted events solely for evaluation. No events across excerpts or unavailable tiles. See [H7 protocol](M3_H7_PROTOCOL.md).
+
+## M3 H8 — coarse pattern candidates
+
+S/V_BIGEMINY and S/V_TRIGEMINY are observed periodic chains of coarse S/V and N (N not sinus); at least three identical ectopic anchors with one/two N between. S/V_PAIR, TRIPLET, RUN_4PLUS are observed maximal consecutive homogeneous coarse runs, not confirmed clinical arrhythmias. F/P/U/missing/gate/mask/long observed RR break adjacency; edge censor flags preserved. S/V include heterogeneous source ectopic/escape subtypes; do not infer PAC/PVC or VT/SVT. Reference derives same rules from annotated beat categories, not independently annotated events. See [H8 protocol](M3_H8_PROTOCOL.md).

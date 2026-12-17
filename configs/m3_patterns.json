@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h8_coarse_beat_pattern_candidate_pilot",
+  "h2_run_id": "m1_h2_20261216T083415Z_4c68b91e",
+  "h4_run_id": "m2_h4_20261216T100316Z_70c154cc",
+  "h4_metrics_sha256": "a9762ec7d8056d4f558cab82f6f89fb10073b8de39831688e87ad3dbf1ccb2ab",
+  "source_fs_hz": 360,
+  "matching_tolerance_ms": 50,
+  "max_adjacent_rr_seconds": 3.0,
+  "min_periodic_anchors": 3,
+  "anchor_jaccard_threshold": 0.5,
+  "gates": {"argmax": 0.0, "score_gate_0p7": 0.7}
+}

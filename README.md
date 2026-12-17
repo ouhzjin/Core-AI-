@@ -48,7 +48,11 @@ This repository implements a versioned multi-head ECG research pipeline. It is a
 
 ### Google Colab: M3 / H7 continuous AF candidate event pilot
 
-[Open H7 event pilot notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/07_event_pilot.ipynb). Freeze the actual H6 run; verify checkpoint re-inference; read fixed contiguous three one-hour excerpts in each H6-exposed validation/test record, decode 15s tiles with independent fixed and validation-selected hysteresis, score native duration/event IoU and uncensored boundary errors. Candidate-only review, not independent/external or clinical, no full-record burden. [Protocol](docs/M3_H7_PROTOCOL.md), [config](configs/m3_events.json). Actual execution pending Colab.
+[Open H7 event pilot notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/07_event_pilot.ipynb). Freeze the actual H6 run; verify checkpoint re-inference; read fixed contiguous three one-hour excerpts in each H6-exposed validation/test record, decode 15s tiles with independent fixed and validation-selected hysteresis, score native duration/event IoU and uncensored boundary errors. Candidate-only review, not independent/external or clinical, no full-record burden. [Protocol](docs/M3_H7_PROTOCOL.md), [config](configs/m3_events.json). Actual run reviewed: RR selected time F1 94.04% but event F1 only 23.53%, no clinical acceptance. [H7 review](docs/M3_H7_REVIEW.md).
+
+### Google Colab: M3 / H8 coarse beat pattern pilot
+
+[Open H8 pattern notebook](https://colab.research.google.com/github/ouhzjin/Core-AI-/blob/main/notebooks/08_pattern_pilot.ipynb). Reuse actual H2/H4 artifacts on CPU; detect observed coarse S/V bigeminy/trigeminy, consecutive pairs/triplets/4+ runs with explicit barrier/coverage and one-to-one strict and relaxed reference-proxy scoring. Fixed score gates, stable linked beat identities, no auto confirmation, no VT/SVT or clinical PAC/PVC claims. Actual local cache preflight complete; Colab run pending. [H8 protocol](docs/M3_H8_PROTOCOL.md).
 
 ### Local deterministic checks
 

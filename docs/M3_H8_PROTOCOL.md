@@ -1,0 +1,28 @@
+# M3 H8 — coarse beat-pattern candidate rule engine v0.1
+
+## Scope
+
+A deterministic candidate state machine, not a trained clinical classifier or automatic confirmation. Source: frozen MIT-BIH v1.0.0 H2 cache (47 records/46 groups, first 300 s/channel 0, native 360Hz) and exact H4 prediction artifacts. Preserve existing patient split, original sample indices/masks and H4 class scores. H2/H4 and earlier pilots exposed these groups; no independent validation claim. No H7 AF labels or H5 automatic template relabel. No new waveform download or training. [MIT-BIH source annotation definitions](https://www.physionet.org/physiobank/database/html/mitdbdir/intro.htm) distinguish premature and escape morphologies, whereas coarse H4 N/S/V combine source categories. Therefore no sinus/PAC/PVC diagnosis or VT/SVT conclusion from these patterns. Pattern counts are derived proxy reference, not independent physician-labeled H8 rhythm episodes.
+
+## Rules
+
+For each record and method/gate, preserve every observed beat center, stable scoped beat ID, original class, uncalibrated score, pattern state and reason for unavailable. N/S/V are eligible states; F/P/U and missing class break the sequence rather than become N. H2 source valid mask (annotation-defined retrospective scope, not H1 signal quality) and any invalid source sample between adjacent beats break the sequence; observed RR >3s also breaks it (research continuity limit, not pause definition). Undetected beats can still create false adjacency; no reference repair in inference. Independent fixed argmax and score >=0.7 gates (no calibration or data-driven selection, low-score observations retained as barriers).
+
+For each E in {S,V}, within one contiguous usable sequence:
+- E N E N E ...: maximal chain with exactly one N between E anchors, at least 3 E anchors -> coarse bigeminy candidate.
+- E N N E N N E ...: maximal chain with exactly two N between anchors, at least 3 E anchors -> coarse trigeminy candidate.
+- Maximal consecutive E run, length 2 / 3 / >=4 -> observed pair / triplet / 4+ run; do not enumerate nested pairs within longer runs.
+- Periodic and consecutive patterns can share anchors at transitions; do not add event membership counts to estimate unique ectopic beats. No clinical minimum-duration or rate threshold. No long-pause detection because missing QRS confounds it, no VT/SVT.
+- Each event span begins at first evidence anchor and ends at last anchor+1 native sample, half-open **evidence span**, not true disease onset/end. Explicit onset/offset censor flags if pattern could continue across a segment edge; censored pairs/runs do not establish exact physiological run length. Requires review, never auto-confirmed. Stable source/method-scoped beat IDs link evidence; no duplication of beat entities.
+
+## Assessment
+
+Derive reference patterns from all source-mask-valid reference beats (not just H4 crop-eligible), using same deterministic rule. Preserve every reference center and valid range. Compare four frozen score streams: reference-point H4 logistic and neural; H2 XQRS->H4 neural; learned H2->H4 neural. Include missing classification for valid H2 centers if absent in H4; outside masks unavailable. H2 native one-to-one 50ms position matching **only after** candidate generation to score events. Oracle-position results isolate classification/logic, not end-to-end performance; detector paths include localization effects. H4 artifact/source/split and predictions audited before using.
+
+Primary exact-evidence matching demands same candidate kind and exact ordered mapped member sequence. Secondary diagnostic same-kind anchor Jaccard >=.5 counts unmatched predicted anchors against union, including localization failures. Each uses one-to-one maximum-cardinality then maximum match overlap. Count TP/FP/FN, precision/recall/micro and macro F1, by-kind, record and patient group; absent-class support explicitly null where undefined, censored counts included/disclosed. Reference-usable coverage, candidate availability and original location errors separate. No threshold selection on held-out data. Use fixed gates as descriptive comparators.
+
+## Actual local preflight and cloud execution
+
+The actual frozen H2/H4 cache and H4 probabilities were reread from authorized private Drive and verified; new H8 computation ran locally against them, not synthetic-only. Reference support train/validation/test: 161/33/36 derived candidate patterns; val/test **no S patterns**; test V bigeminy 8, trigeminy 3, pair 20, triplet 5, no 4+ run. Only 3 test records contain reference patterns. Strict test micro F1 at argmax: oracle logistic 18.52%, oracle neural 32.26%, XQRS/H4 25.00%, neural H2/H4 22.81%; 0.7 gate 17.19%,29.70%,23.76%,17.82%. Thus H8 not accepted; not adjusted on these results. This is artifact-based preflight on previously exposed groups, not a fresh cloud run or independent clinical evidence. No learned H4 inference rerun this turn. Actual H8 Colab run awaits user.
+
+Open `notebooks/08_pattern_pilot.ipynb`, CPU sufficient (no models retrained), run all, check `M3_H8_READY_FOR_REVIEW`. Read-only prior inputs with fresh per-run folder. Store run_manifest, metrics, 3 reference JSONs, 16 method/gate/split pattern JSONs and plot in private Drive; hashes of all 19 source-derived output files. No overwriting previous runs or commit generated artifacts. Local 89 tests discovered, 84 passing and 5 skipped (Torch/WFDB unavailable); pattern, matching, unknown barriers, coverage and source-mask tests passed. H9 uncertainty, deterministic statistics and standard output to follow; independent S/V representative datasets and clinical rhythm reference will be required.

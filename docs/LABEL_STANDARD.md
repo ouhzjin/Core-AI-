@@ -55,3 +55,6 @@ Observed center counts and class fractions are candidate statistics, not verifie
 ## H3_DATA LUDB landmarks
 
 In version 1.0.1 channel-specific manual annotation, p/N/t denote P/QRS/T peak landmarks, not heartbeat class labels. Immediate ordered '(' + peak + ')' triplets provide exact native onset/peak/offset points; unmatched symbols preserved, not imputed or mapped to background. No automatic clinical measurements; data audit before labels/training.
+
+## H3_TRAIN pilot supervision
+Six channels in fixed order P/QRS/T span, P/QRS/T peak. Explicit triplets supervise inclusive source spans (half-open [onset,offset+1)), peak ±4 samples clipped to span. Only adjacent canonical P→QRS, QRS→T, T→P transitions permit bounded two-class background proxies. No inferred negative on missing annotation or unknown stretches. Unparsed records excluded, no relabeling. Predicted candidates and unknown scope never imply confirmed waves or diagnosis. [Protocol](M4_H3_TRAIN_PROTOCOL.md).

@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h3_ludb_masked_wave_segmentation_and_peak_pilot",
+  "source_run_id": "m4_h3_data_20261217T024916Z_3e940f05",
+  "source_commit": "b66495426dc15f4b97e3f26ef22643ebb58cd9255646d14832fbe36d3caebdaa",
+  "source_metrics_sha256": "ab4b0673696661f60dcd700d57e14ad6f4ef5a85e7092a22512ac663abcf5fab",
+  "source_manifest_sha256": "71b4dcb49b9c1bf63008cb8c41b58d06075679159bb657d290074478e8fca146",
+  "source_cache_sha256": "c9b4cef51811fe265656b73c3f7aca38cb8be1b99aec23cb47ea2b0b5f2326e5",
+  "source_split_sha256": "ce5f728c71639d5aa8fcd634f2796d7f135d3036f751649aadd180da39db00d9",
+  "seed": 20261217,
+  "source_fs_hz": 500,
+  "source_samples": 5000,
+  "peak_radius_samples": 4,
+  "min_candidate_samples": 6,
+  "match_iou": 0.5,
+  "thresholds": [0.35, 0.5, 0.65],
+  "epochs": 12,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "peak_loss_weight": 0.5,
+  "max_positive_weight": 30.0,
+  "cpu_threads": 4
+}

@@ -50,43 +50,49 @@
       "id": "H10",
       "run_id": "m4_h10_20261217T022755Z_44499265",
       "note": "统计和内部结构输出 104 个分析单元已完整复算；JSON/CSV 校验通过。工程闭环，非临床验收。"
+    },
+    {
+      "id": "H3_DATA",
+      "run_id": "m4_h3_data_20261217T024916Z_3e940f05",
+      "note": "200 份手工标注与波形、哈希及划分已独立复核；197 份可用，3 份未解析标记排除首轮训练。"
     }
   ],
   "stages": [
     {
-      "id": "H3_DATA",
+      "id": "H3_TRAIN",
       "state": "ready",
-      "prefix": "m4_h3_data_",
+      "prefix": "m4_h3_train_",
       "requires": [
-        "H10"
+        "H3_DATA"
       ],
       "device": "cpu",
       "required_artifacts": [
-        "lead_ii_signals.npz",
-        "dataset_manifest.json"
+        "best.pt",
+        "last.pt",
+        "history.json",
+        "selection.json",
+        "predictions.json"
       ],
       "required_paths": [
-        "{repo}/configs/m4_h3_ludb_data.json"
+        "{repo}/configs/m4_h3_train.json",
+        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/metrics.json",
+        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/run_manifest.json",
+        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/dataset_manifest.json",
+        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/lead_ii_signals.npz"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.data.ludb_delineation",
+          "ecg_core.training.delineation",
           "--config",
-          "{repo}/configs/m4_h3_ludb_data.json",
+          "{repo}/configs/m4_h3_train.json",
+          "--data-dir",
+          "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05",
           "--run-dir",
           "{run_dir}"
         ]
       ],
-      "note": "H3 第一步：LUDB v1.0.1 导联 II 的 200 份短记录与手工 P/QRS/T 波界标注审计；CPU，无模型训练。确认标注、缺失和患者划分后再训练。"
-    },
-    {
-      "id": "H3_TRAIN",
-      "state": "planned",
-      "requires": [
-        "H3_DATA"
-      ],
-      "note": "待 H3_DATA 实际审核通过后发布波形界定训练，不提前将未知标注当负例。"
+      "note": "H3 第二步：固定 LUDB 197 份记录，原始 500 Hz P/QRS/T 波段和峰值双子头训练；CPU 12 轮，验证集选模型与阈值，测试一次，未知候选单列。非临床性能。"
     }
   ]
 }

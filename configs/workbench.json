@@ -117,7 +117,7 @@
     },
     {
       "id": "H3_LONG_QRS_RESUME",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m4_h3_qrs_continue_",
       "requires": [
         "H3_MEASURE"
@@ -125,7 +125,6 @@
       "verified_requires": [
         "H3_BATCH"
       ],
-      "device": "cpu",
       "required_artifacts": [
         "task_progress.json",
         "source_verification.json",
@@ -136,32 +135,61 @@
         "incart_evaluation.json",
         "incart_index.json"
       ],
+      "note": "续跑 archive 仅监控，不重跑；下一阶段独立本地核验完整性与固定标注范围。",
+      "failed_requires": [
+        "H3_LONG_QRS"
+      ]
+    },
+    {
+      "id": "M5_LONG_CASCADE",
+      "state": "ready",
+      "prefix": "m5_long_cascade_",
+      "requires": [
+        "H2",
+        "H4",
+        "H8",
+        "H10"
+      ],
+      "verified_requires": [
+        "H3_LONG_QRS_RESUME"
+      ],
+      "device": "cpu",
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "record_index.json",
+        "record_evaluation.json",
+        "cascade_summary.json",
+        "review_index.json"
+      ],
       "required_paths": [
+        "{repo}/configs/m5_long_cascade.json",
         "{repo}/configs/m4_h3_long_qrs.json",
-        "{repo}/configs/m4_h3_batch.json",
-        "{repo}/configs/m4_h3_measure.json"
+        "{repo}/configs/m1_qrs.json",
+        "{repo}/configs/m2_beat.json",
+        "{repo}/configs/m4_uncertainty.json"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.training.h3_long_qrs",
+          "ecg_core.training.long_cascade",
           "--config",
+          "{repo}/configs/m5_long_cascade.json",
+          "--h3-config",
           "{repo}/configs/m4_h3_long_qrs.json",
-          "--batch-config",
-          "{repo}/configs/m4_h3_batch.json",
-          "--measure-config",
-          "{repo}/configs/m4_h3_measure.json",
+          "--h2-config",
+          "{repo}/configs/m1_qrs.json",
+          "--h4-config",
+          "{repo}/configs/m2_beat.json",
+          "--pins",
+          "{repo}/configs/m4_uncertainty.json",
           "--project",
           "{project}",
           "--run-dir",
-          "{run_dir}",
-          "--recover"
+          "{run_dir}"
         ]
       ],
-      "note": "已发布标注边界修复与续跑：校验并复用前五项及已存连续记录，只处理剩余 INCART 记录；完整保留异常标注与不可评分记录，原运行不覆盖。",
-      "failed_requires": [
-        "H3_LONG_QRS"
-      ]
+      "note": "单次运行：冻结 H2/H3/H4 源校验、19 条长程三路定位及参考中心对照分类、两档 H8 联律代理比较、分类计数误差和标准研究复核索引；仅科研回归，不重新选择参数。"
     }
   ]
 }

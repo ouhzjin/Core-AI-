@@ -90,3 +90,11 @@
 - Actual cloud run `m4_h3_measure_20261217T045756Z_d521bfcc` complete; 2/2 artifact hashes and all 59 record candidate and evaluation contents independently replayed exactly. PR/QT strict association failure confirmed; freeze. [H3_MEASURE review](M4_H3_MEASURE_REVIEW.md).
 - H3_BATCH CPU six sequential sub-tasks under one workbench stage: source/observed XQRS audit, cycle-mask waveform model 30 epochs, signal-only XQRS-anchor model 30 epochs, validation-only 24-trial selection, retrospective/internal and 3-condition synthetic stress audit, fixed 29-record QTDB external sparse dual-lead reference evaluation (nominal ~7.25 hours, fixed lead index 0). Same old LUDB evaluation masks, independent external source not used in selection. Explicit stop-and-preserve intermediate checkpoints on failure. [Protocol](M4_H3_BATCH_PROTOCOL.md).
 - Actual local cycle-mask preflight and original stored wave/interval metrics exact reproduction; 159 tests discovered, 153 pass, 6 optional WFDB/PyTorch skips. Mocked QTDB full-loop test passed; actual external retrieval and all neural training/inference pending Colab. No clinical acceptance, no product/wearable validation or precision claims for sparse annotations.
+
+## H3_LONG_QRS release — frozen decoder and long-record comparison
+
+- H3_BATCH now monitor-only; the new research stage requires a unique locally verified complete archive and rechecks its frozen source chain. This integrity dependency does not change the default independent-review gate or confer clinical acceptance.
+- H3_LONG_QRS: nine validation-only guard trials, exposed internal regression, three synthetic stress comparisons, frozen 29-record sparse QTDB replay, 19 fixed complete INCART dense-reference comparisons (nominal 9.5 record-hours). No new weight optimization or external-driven selection. [Protocol](M4_H3_LONG_QRS_PROTOCOL.md). Actual Colab inference and result review pending.
+- All excluded QRS candidates and unmatched anchors remain review evidence. Outputs remain on Drive.
+
+- Local 173 tests discovered: 167 passed, 6 optional WFDB/PyTorch skips; fixed 19-record mock read/decode/export loop passed; real external inference remains pending.

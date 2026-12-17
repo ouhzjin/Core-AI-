@@ -70,12 +70,11 @@
   "stages": [
     {
       "id": "H3_BATCH",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m4_h3_batch_",
       "requires": [
         "H3_MEASURE"
       ],
-      "device": "cpu",
       "required_artifacts": [
         "task_progress.json",
         "data_anchor_audit.json",
@@ -92,35 +91,51 @@
         "external_predictions.json",
         "external_evaluation.json"
       ],
+      "note": "既有 H3_BATCH 仅监控，不重跑；后续专项须先由本地 Drive 校验唯一完整产物。完整性不等于临床验收。"
+    },
+    {
+      "id": "H3_LONG_QRS",
+      "state": "ready",
+      "prefix": "m4_h3_long_qrs_",
+      "requires": [
+        "H3_MEASURE"
+      ],
+      "verified_requires": [
+        "H3_BATCH"
+      ],
+      "device": "cpu",
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "selection.json",
+        "internal_evaluation.json",
+        "noise_stress.json",
+        "qtdb_replay.json",
+        "incart_evaluation.json",
+        "incart_index.json"
+      ],
       "required_paths": [
+        "{repo}/configs/m4_h3_long_qrs.json",
         "{repo}/configs/m4_h3_batch.json",
-        "{repo}/configs/m4_h3_measure.json",
-        "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc/metrics.json",
-        "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc/run_manifest.json",
-        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/best.pt",
-        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/predictions.json",
-        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/dataset_manifest.json",
-        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/lead_ii_signals.npz"
+        "{repo}/configs/m4_h3_measure.json"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.training.h3_batch",
+          "ecg_core.training.h3_long_qrs",
           "--config",
+          "{repo}/configs/m4_h3_long_qrs.json",
+          "--batch-config",
           "{repo}/configs/m4_h3_batch.json",
           "--measure-config",
           "{repo}/configs/m4_h3_measure.json",
-          "--measure-dir",
-          "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc",
-          "--wave-dir",
-          "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5",
-          "--data-dir",
-          "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05",
+          "--project",
+          "{project}",
           "--run-dir",
           "{run_dir}"
         ]
       ],
-      "note": "一次运行六项：源/心拍锚点审计、周期增强与锚点模型各30轮、24项验证选择、内部/三种噪声压力测试、新QTDB固定29条外部记录。步骤独立存档，失败中止且保留已完成产物，不代表临床验收。"
+      "note": "一次执行六项：冻结源校验、9项仅验证集去重选择、内部回归、3种噪声复查、QTDB 29条稀疏回放、INCART 19条完整记录密集心拍对照；所有候选可追溯，非临床验收。"
     }
   ]
 }

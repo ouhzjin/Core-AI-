@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h3_long_record_qrs_consolidation_research",
+  "cpu_threads": 4,
+  "anchor_tolerance_ms": [40, 80, 120],
+  "isolated_rescue_score": [null, 0.60, 0.80],
+  "dense_tolerance_ms": [50, 150],
+  "external": {
+    "dataset": "incartdb",
+    "version": "1.0.0",
+    "pn_dir": "incartdb/1.0.0",
+    "annotation": "atr",
+    "native_fs": 257,
+    "lead": "II",
+    "records": ["I01","I05","I09","I13","I17","I21","I25","I29","I33","I37","I41","I45","I49","I53","I57","I61","I65","I69","I73"]
+  }
+}

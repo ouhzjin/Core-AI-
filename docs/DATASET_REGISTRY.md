@@ -45,3 +45,6 @@ No corpus addition; H10 uses exact H7/H8/H9 archives and previous exposed holdou
 
 ## H3_BATCH external QTDB
 [QTDB v1.0.0](https://physionet.org/content/qtdb/1.0.0/) DOI 10.13026/C24K53, ODC Attribution 1.0; fixed 29 records from the original source provenance groups ST-change, supraventricular, normal-sinus (not MITDB arrhythmia excerpts, not sudden-death estimated gain). Fixed first lead, native 250 Hz, manually edited .q1c sparse landmark references formed from both leads, no training or validation selection on this source. Individual patient cross-database independence not established. Actual retrieval pending Colab. [Batch protocol](M4_H3_BATCH_PROTOCOL.md).
+
+## H3_LONG_QRS INCART source
+[INCART v1.0.0](https://physionet.org/content/incartdb/1.0.0/), DOI 10.13026/C2V88N, ODC Attribution v1.0. Fixed 19 half-hour excerpts; selected native lead II (257 Hz), dense .atr beat references. 75 excerpts originate from 32 Holter recordings, so no individual independence claimed; fiducials based on all leads, timing may be imperfect. No selection on external output. Retrieval pending Colab. [Protocol](M4_H3_LONG_QRS_PROTOCOL.md).

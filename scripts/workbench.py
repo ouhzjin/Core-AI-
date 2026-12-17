@@ -44,9 +44,13 @@ def check_registry(registry):
         if not valid_name(row["id"]) or row["id"] in ids:raise ValueError("Invalid or duplicate stage ID")
         ids.add(row["id"])
     order={r["id"] for r in registry["history"]}
+    monitors=set()
     for row in registry["stages"]:
         if row["state"] not in ("monitor","planned","ready") or not set(row.get("requires",[]))<=order:
             raise ValueError("Invalid stage state/dependency order")
+        if not set(row.get("verified_requires",[]))<=monitors:
+            raise ValueError("Integrity-only dependencies must be earlier monitor stages")
+        if row["state"]=="monitor":monitors.add(row["id"])
         if row["state"]!="planned":
             if not valid_name(row["prefix"]) or not row["prefix"].endswith("_"):
                 raise ValueError("Invalid run prefix")
@@ -150,14 +154,18 @@ def make_plan(project,registry,commit):
     # Keep history skipped by canonical reviewed records; do not silently select an alternative run.
     lock=(project/"workbench"/"active_run.lock").exists()
     next_id=None
+    integrity_verified=set()
     for r in registry["stages"]:
-        sid=r["id"]; state=r["state"]; deps=set(r.get("requires",[]))<=reviewed
+        sid=r["id"]; state=r["state"]; deps=(set(r.get("requires",[]))<=reviewed and
+              set(r.get("verified_requires",[]))<=integrity_verified)
         runs=[]
         if state!="planned":
             for d in sorted(experiments.iterdir()):
                 if d.is_dir() and d.name.startswith(r["prefix"]):
                     outcome,o=verify_run(d,r["required_artifacts"])
                     runs.append(dict(run_id=d.name,state=outcome,note=o+progress_note(d)))
+        if state=="monitor" and len(runs)==1 and runs[0]["state"]=="verified":
+            integrity_verified.add(sid)
         if any(x["state"]=="verified" for x in runs):
             status="awaiting_review"
         elif runs:

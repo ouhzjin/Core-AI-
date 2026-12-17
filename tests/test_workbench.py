@@ -1,8 +1,15 @@
 import json
+import io
+import os
+import subprocess
+import sys
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
-from scripts.workbench import make_plan, verify_run, sha256, expand_arg
+from scripts.workbench import make_plan, verify_run, sha256, expand_arg, stream_command
+from scripts.colab_launch import launch, relay
 
 class TestWorkbench(unittest.TestCase):
     def setUp(self):
@@ -58,4 +65,36 @@ class TestWorkbench(unittest.TestCase):
         d=self.exp/"m4_h10_123";self.fixture(d)
         self.assertEqual(verify_run(d,["artifact.json"],"other")[0],"invalid")
 
+    def test_subtask_progress_display(self):
+        d=self.exp/"m4_h10_batch";d.mkdir()
+        (d/"task_progress.json").write_text(json.dumps({"01_first":{"status":"complete"},"02_next":{"status":"running"},"03_last":{"status":"pending"}}))
+        p=self.plan();self.assertIsNone(p["next_stage"])
+        note=p["stages"][-1]["runs"][0]["note"]
+        self.assertIn("1/3",note);self.assertIn("02_next",note)
+
+    def test_runner_log_heartbeat_and_output(self):
+        log=io.StringIO();screen=io.StringIO()
+        with redirect_stdout(screen):
+            stream_command([sys.executable,"-u","-c","import time; print('begin',flush=True); time.sleep(.12); print('end',flush=True)"],
+                           self.project,os.environ,log,heartbeat_seconds=.03)
+        self.assertIn("begin",log.getvalue());self.assertIn("end",log.getvalue())
+        self.assertIn("心跳",log.getvalue());self.assertEqual(log.getvalue(),screen.getvalue())
+
+    def test_nonzero_child_propagates(self):
+        log=io.StringIO()
+        with redirect_stdout(io.StringIO()),self.assertRaises(subprocess.CalledProcessError):
+            stream_command([sys.executable,"-u","-c","import sys; print('bad',flush=True); sys.exit(7)"],
+                           self.project,os.environ,log)
+        self.assertIn("bad",log.getvalue())
+
+    def test_notebook_relay_and_no_task(self):
+        with redirect_stdout(io.StringIO()) as screen:
+            relay([sys.executable,"-u","-c","print('visible output')"],self.project)
+            launch(self.project,self.project,{"next_stage":None},"test")
+        self.assertIn("visible output",screen.getvalue());self.assertIn("没有可执行",screen.getvalue())
+
+    def test_notebook_launch_stale_plan(self):
+        with self.assertRaises(RuntimeError):
+            launch(self.project,self.project,{"next_stage":"H10","commit":"old"},"new")
+        
 if __name__=="__main__":unittest.main()

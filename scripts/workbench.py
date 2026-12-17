@@ -10,6 +10,8 @@ import json
 import os
 from pathlib import Path
 import re
+import queue
+import threading
 import string
 import subprocess
 import sys
@@ -88,6 +90,54 @@ def verify_run(folder, required, expected_commit=None):
         return "invalid",f"读取或校验失败：{type(exc).__name__}"
 
 
+def progress_note(folder):
+    """Display atomic subtask ledger without treating partial progress as a final result."""
+    p=Path(folder)/"task_progress.json"
+    if not p.is_file():return ""
+    try:
+        data=read_json(p)
+        if not isinstance(data,dict) or not data:return ""
+        if not all(valid_name(k) and isinstance(v,dict) and v.get("status") in
+                   ("pending","running","complete","failed") for k,v in data.items()):return ""
+        done=sum(v["status"]=="complete" for v in data.values())
+        current=[k for k,v in data.items() if v["status"] in ("running","failed")]
+        return f"；子任务 {done}/{len(data)} 完成"+("，当前："+", ".join(current) if current else "")
+    except (OSError,ValueError,TypeError):
+        return ""
+
+
+def stream_command(command, cwd, env, log, heartbeat_seconds=30):
+    """Explicitly relay stdout/stderr and persist it in a private Drive log."""
+    def emit(s):
+        print(s,end="",flush=True)
+        log.write(s);log.flush()
+    proc=subprocess.Popen(command,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                          text=True,encoding="utf-8",errors="replace",bufsize=1)
+    messages=queue.Queue()
+    def reader():
+        try:
+            for line in proc.stdout:messages.put(line)
+        finally:messages.put(None)
+    threading.Thread(target=reader,daemon=True).start()
+    try:
+        while True:
+            try:line=messages.get(timeout=heartbeat_seconds)
+            except queue.Empty:
+                emit(f"[心跳 {datetime.now(timezone.utc).isoformat()}] 进程仍在等待输出，请勿重复点击。\n")
+                continue
+            if line is None:break
+            emit(line)
+        code=proc.wait()
+        if code:raise subprocess.CalledProcessError(code,command)
+    except BaseException:
+        if proc.poll() is None:
+            proc.terminate()
+            try:proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:proc.kill();proc.wait()
+        raise
+    finally:proc.stdout.close()
+
+
 def make_plan(project,registry,commit):
     check_registry(registry)
     project=Path(project)
@@ -107,7 +157,7 @@ def make_plan(project,registry,commit):
             for d in sorted(experiments.iterdir()):
                 if d.is_dir() and d.name.startswith(r["prefix"]):
                     outcome,o=verify_run(d,r["required_artifacts"])
-                    runs.append(dict(run_id=d.name,state=outcome,note=o))
+                    runs.append(dict(run_id=d.name,state=outcome,note=o+progress_note(d)))
         if any(x["state"]=="verified" for x in runs):
             status="awaiting_review"
         elif runs:
@@ -165,14 +215,24 @@ def run_next(project,registry,expected_stage,expected_commit):
         values=dict(repo=str(ROOT),project=str(project),run_dir=str(run_dir),run_id=run_id)
         for arg in stage.get("required_paths",[]):
             if not Path(expand_arg(arg,values)).exists():raise FileNotFoundError(expand_arg(arg,values))
-        env=dict(os.environ,PYTHONPATH=str(ROOT),CUBLAS_WORKSPACE_CONFIG=":4096:8")
-        for command in stage["commands"]:
-            if git_head()!=commit:raise RuntimeError("代码版本已变化")
-            args=[expand_arg(a,values) for a in command]
-            subprocess.check_call([sys.executable,*args],cwd=ROOT,env=env)
-        result,note=verify_run(run_dir,stage["required_artifacts"],commit)
-        if result!="verified":raise RuntimeError("任务退出但验收文件未通过："+note)
-        print(f"WORKBENCH_RUN_READY_FOR_REVIEW: {run_id}\n{note}",flush=True)
+        env=dict(os.environ,PYTHONPATH=str(ROOT),CUBLAS_WORKSPACE_CONFIG=":4096:8",PYTHONUNBUFFERED="1")
+        log_dir=work/"logs";log_dir.mkdir(exist_ok=True)
+        log_path=log_dir/(run_id+".log")
+        with log_path.open("x",encoding="utf-8",buffering=1) as log:
+            def announce(msg):
+                print(msg,flush=True);log.write(msg+"\n");log.flush()
+            announce(f"WORKBENCH_RUN_START: {run_id} | {expected_stage} | 日志：{log_path}")
+            try:
+                for command in stage["commands"]:
+                    if git_head()!=commit:raise RuntimeError("代码版本已变化")
+                    args=[expand_arg(a,values) for a in command]
+                    stream_command([sys.executable,"-u",*args],ROOT,env,log)
+                result,note=verify_run(run_dir,stage["required_artifacts"],commit)
+                if result!="verified":raise RuntimeError("任务退出但验收文件未通过："+note)
+                announce(f"WORKBENCH_RUN_READY_FOR_REVIEW: {run_id}\n{note}")
+            except BaseException as exc:
+                announce(f"WORKBENCH_RUN_STOPPED: {run_id} | {type(exc).__name__}")
+                raise
     finally:
         # The token prevents an unrelated run from releasing this lock.
         if owner.is_file() and read_json(owner).get("token")==token:

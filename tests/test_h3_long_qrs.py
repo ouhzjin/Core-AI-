@@ -98,3 +98,99 @@ class TestDenseLoop(unittest.TestCase):
             self.assertEqual(summary["guarded"]["50"]["fp"],0)
             self.assertEqual(summary["guarded"]["50"]["tp"],38)
             self.assertTrue(read(Path(tmp)/"incart_evaluation.json")["complete"])
+
+class TestReferenceRepair(unittest.TestCase):
+    def test_half_open_and_out_of_order(self):
+        from ecg_core.training.h3_long_qrs import audit_dense_reference
+        ref,counts,audit=audit_dense_reference([10,3,2,-1,11,9],["N","V","N","N","+","N"],10)
+        self.assertEqual(ref,[2,3,9])
+        self.assertEqual(audit["status"],"scored")
+        self.assertTrue(audit["input_out_of_order"])
+        self.assertEqual(audit["out_of_range_count"],3)
+        self.assertEqual([a["sample"] for a in audit["out_of_range_annotations"]],[10,-1,11])
+        self.assertEqual(audit["out_of_range_beats"],2)
+        self.assertEqual(sum(counts.values()),6)
+    def test_ambiguous_reference_unscorable_not_negative(self):
+        from ecg_core.training.h3_long_qrs import audit_dense_reference,incart_summary
+        for symbols in (["N","~"],["N","V"]):
+            ref,counts,audit=audit_dense_reference([3,3],symbols,10)
+            self.assertEqual(audit["status"],"unscorable")
+        result=incart_summary([dict(scores=None)],[50])
+        self.assertIsNone(result["guarded"]["50"]["f1"])
+        self.assertEqual(result["guarded"]["50"]["fp"],0)
+        with self.assertRaises(ValueError):audit_dense_reference([1],["N","V"],10)
+
+    def test_failed_dependency_only_unique_failed(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as t:
+            p=Path(t);exp=p/"experiments";exp.mkdir()
+            monitor=dict(id="OLD",state="monitor",prefix="old_",required_artifacts=["artifact.json"],note="old")
+            nxt=dict(id="NEW",state="ready",prefix="next_",failed_requires=["OLD"],device="cpu",
+                     required_artifacts=["artifact.json"],commands=[["-m","ecg_core.fake"]],note="recover")
+            registry=dict(schema_version=1,history=[],stages=[monitor,nxt])
+            self.assertIsNone(make_plan(p,registry,"x")["next_stage"])
+            d=exp/"old_1";d.mkdir();(d/"run_manifest.json").write_text(json.dumps(dict(status="failed")))
+            self.assertEqual(make_plan(p,registry,"x")["next_stage"],"NEW")
+            (exp/"old_2").mkdir()
+            self.assertIsNone(make_plan(p,registry,"x")["next_stage"])
+
+    def test_legacy_prefix_reuse_and_remaining_only(self):
+        from ecg_core.training.h3_long_qrs import run_incart,read,incart_summary,INCART_METHODS
+        from ecg_core.data.butqdb import write_json,hash_file
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import numpy as np
+        cfg=read(Path("configs/m4_h3_long_qrs.json"));ext=cfg["external"]
+        raw=np.zeros((257*1800,1),np.float32)
+        class Fake:
+            def __init__(self):self.calls=[]
+            def rdheader(self,rid,**kw):
+                self.calls.append(rid)
+                return SimpleNamespace(sig_name=["II"],fs=257,sig_len=len(raw))
+            def rdrecord(self,*a,**kw):
+                return SimpleNamespace(sig_name=["II"],fs=257,p_signal=raw,units=["mV"])
+            def rdann(self,rid,*args,**kw):
+                if rid==ext["records"][4]:
+                    return SimpleNamespace(sample=[200,100,len(raw)],symbol=["V","N","N"])
+                if rid==ext["records"][5]:
+                    return SimpleNamespace(sample=[100,200],symbol=["N","~"])
+                return SimpleNamespace(sample=[100,200],symbol=["N","V"])
+        sel=dict(champion=dict(model="cycle_anchor",threshold=.65,mode="raw"),
+                 frozen_baseline=dict(model="v1",threshold=.5,mode="raw"))
+        policy=dict(tolerance_ms=40,rescue_score=None)
+        with TemporaryDirectory() as tmp, (
+                patch("ecg_core.training.h3_long_qrs.detect_xqrs",return_value=np.array([100,200]))
+        ), patch("ecg_core.training.h3_long_qrs.resample_poly",return_value=np.zeros(500*1800,dtype=np.float32)), (
+                patch("ecg_core.training.h3_long_qrs.continuous_probs",return_value=None)
+        ), patch("ecg_core.training.h3_long_qrs.decode_record",return_value=([wave(195),wave(201),wave(389)],{})):
+            root=Path(tmp);source=root/"old";source.mkdir()
+            run_incart(source,cfg,{},policy,sel,lambda name:(2,None),Fake())
+            index=read(source/"incart_index.json");r=read(source/"incart_evaluation.json")
+            # Simulate old release partial index and rows (no reference-audit fields).
+            index["records"]=index["records"][:4];r["records"]=r["records"][:4];r["complete"]=False
+            for entry,row in zip(index["records"],r["records"],strict=True):
+                filename=entry["artifact"];old=read(source/filename);old.pop("reference_audit")
+                write_json(source/filename,old);entry["sha256"]=hash_file(source/filename)
+                row.pop("reference_audit")
+            r["summary"]=incart_summary(r["records"],cfg["dense_tolerance_ms"])
+            write_json(source/"incart_index.json",index);write_json(source/"incart_evaluation.json",r)
+            out=root/"continue";out.mkdir();fake=Fake()
+            summary,files=run_incart(out,cfg,{},policy,sel,lambda name:(2,None),fake,resume_dir=source)
+            self.assertEqual(fake.calls,ext["records"][4:])
+            self.assertEqual(len(files),19)
+            report=read(out/"incart_evaluation.json")
+            self.assertTrue(report["complete"])
+            self.assertEqual(report["scored_records"],18)
+            self.assertEqual(report["unscored_records"],[ext["records"][5]])
+            self.assertEqual(report["out_of_range_annotations"],1)
+            self.assertEqual(summary["guarded"]["50"]["tp"],36)
+            for v in index["records"]:
+                self.assertEqual(hash_file(out/v["artifact"]),v["sha256"])
+            # Corrupt archive must not be reused.
+            (source/index["records"][0]["artifact"]).write_text("{}")
+            bad=root/"bad";bad.mkdir()
+            with self.assertRaisesRegex(ValueError,"hash mismatch"):
+                run_incart(bad,cfg,{},policy,sel,lambda name:(2,None),Fake(),resume_dir=source)

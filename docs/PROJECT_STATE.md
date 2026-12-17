@@ -98,3 +98,9 @@
 - All excluded QRS candidates and unmatched anchors remain review evidence. Outputs remain on Drive.
 
 - Local 173 tests discovered: 167 passed, 6 optional WFDB/PyTorch skips; fixed 19-record mock read/decode/export loop passed; real external inference remains pending.
+
+## H3_LONG_QRS reference-boundary repair and recovery release
+
+- The original external-reference coordinate check was too strict for a source annotation stream. Preserve the raw stream and use native half-open scoring scope; record boundary exclusions and order diagnostics, explicitly mark ambiguous in-range reference records unscorable.
+- Recovery separately verifies completed task and record-prefix hashes and replays the record metrics before copying; original failed archive remains unchanged. Prior model, selection, tolerances and benchmark protocol are frozen. No new training or result-derived parameter changes.
+- Local tests: 177 discovered, 171 passed, 6 optional dependency skips. Synthetic interrupted-run replay, remaining-record-only execution, out-of-range and ambiguous references and tamper blocking passed. Real remaining Colab inference pending.

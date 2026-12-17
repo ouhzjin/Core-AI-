@@ -95,8 +95,30 @@
     },
     {
       "id": "H3_LONG_QRS",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m4_h3_long_qrs_",
+      "requires": [
+        "H3_MEASURE"
+      ],
+      "verified_requires": [
+        "H3_BATCH"
+      ],
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "selection.json",
+        "internal_evaluation.json",
+        "noise_stress.json",
+        "qtdb_replay.json",
+        "incart_evaluation.json",
+        "incart_index.json"
+      ],
+      "note": "原始 H3_LONG_QRS 运行只读监控，保留既有结果与错误日志；不重跑。"
+    },
+    {
+      "id": "H3_LONG_QRS_RESUME",
+      "state": "ready",
+      "prefix": "m4_h3_qrs_continue_",
       "requires": [
         "H3_MEASURE"
       ],
@@ -132,10 +154,14 @@
           "--project",
           "{project}",
           "--run-dir",
-          "{run_dir}"
+          "{run_dir}",
+          "--recover"
         ]
       ],
-      "note": "一次执行六项：冻结源校验、9项仅验证集去重选择、内部回归、3种噪声复查、QTDB 29条稀疏回放、INCART 19条完整记录密集心拍对照；所有候选可追溯，非临床验收。"
+      "note": "已发布标注边界修复与续跑：校验并复用前五项及已存连续记录，只处理剩余 INCART 记录；完整保留异常标注与不可评分记录，原运行不覆盖。",
+      "failed_requires": [
+        "H3_LONG_QRS"
+      ]
     }
   ]
 }

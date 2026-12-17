@@ -30,7 +30,7 @@ def validate_config(cfg):
         raise ValueError("Invalid optimizer config")
 
 
-def rr_features(positions, valid, context=4):
+def rr_features(positions, valid, context=4, source_fs=SOURCE_FS):
     """Seconds + relative RR + explicit masks; no inferred RR across masked gaps."""
     positions=np.asarray(positions,dtype=np.int64)
     valid=np.asarray(valid)
@@ -38,12 +38,13 @@ def rr_features(positions, valid, context=4):
         raise ValueError("Invalid ordered positions or source mask")
     if np.any(positions<0) or np.any(positions>=len(valid)):
         raise ValueError("Position outside source")
+    if not np.isfinite(source_fs) or source_fs<=0:raise ValueError('Invalid native sample rate')
     n=len(positions); feats=np.zeros((n,len(RR_FEATURE_NAMES)),dtype=np.float32)
     if n<2:
         return feats
     invalid=np.concatenate(([0],np.cumsum(~valid,dtype=np.int64)))
     interval_ok=(invalid[positions[1:]+1]-invalid[positions[:-1]])==0
-    intervals=np.diff(positions)/SOURCE_FS
+    intervals=np.diff(positions)/source_fs
     for i in range(n):
         past=i>0 and interval_ok[i-1]
         future=i<n-1 and interval_ok[i]

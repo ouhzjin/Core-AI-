@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "frozen_long_record_multimodule_cascade_research",
+  "cpu_threads": 4,
+  "source_fs_hz": 257,
+  "work_fs_hz": 250,
+  "location_tolerance_ms": 50,
+  "methods": ["xqrs", "h2_neural", "h3_guarded"],
+  "pattern_rule": {"source_fs_hz": 257, "max_adjacent_rr_seconds": 3.0, "min_periodic_anchors": 3},
+  "pattern_score_gates": [0.0, 0.7],
+  "reference_scope": "previously_exposed_incart_fixed_records_no_parameter_selection"
+}

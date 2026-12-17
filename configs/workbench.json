@@ -142,7 +142,7 @@
     },
     {
       "id": "M5_LONG_CASCADE",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m5_long_cascade_",
       "requires": [
         "H2",
@@ -153,7 +153,6 @@
       "verified_requires": [
         "H3_LONG_QRS_RESUME"
       ],
-      "device": "cpu",
       "required_artifacts": [
         "task_progress.json",
         "source_verification.json",
@@ -162,25 +161,62 @@
         "cascade_summary.json",
         "review_index.json"
       ],
+      "note": "原 M5 长程联动结果仅监控与完整性校验，不重跑；下阶段冻结定位与源数据。"
+    },
+    {
+      "id": "M5_H4_UPGRADE",
+      "state": "ready",
+      "prefix": "m5_h4_upgrade_",
+      "requires": [
+        "H4",
+        "H8",
+        "H10"
+      ],
+      "verified_requires": [
+        "M5_LONG_CASCADE",
+        "H3_LONG_QRS_RESUME"
+      ],
+      "device": "cpu",
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "dataset_manifest.json",
+        "dataset_train.npz",
+        "dataset_validation.npz",
+        "dataset_test.npz",
+        "weighted_ce_history.json",
+        "weighted_ce_best.pt",
+        "weighted_ce_last.pt",
+        "balanced_augmented_history.json",
+        "balanced_augmented_best.pt",
+        "balanced_augmented_last.pt",
+        "selection.json",
+        "internal_comparison.json",
+        "external_comparison.json",
+        "external_records.json"
+      ],
       "required_paths": [
-        "{repo}/configs/m5_long_cascade.json",
-        "{repo}/configs/m4_h3_long_qrs.json",
+        "{repo}/configs/m5_h4_upgrade.json",
         "{repo}/configs/m1_qrs.json",
         "{repo}/configs/m2_beat.json",
+        "{repo}/configs/m4_h3_long_qrs.json",
+        "{repo}/configs/m5_long_cascade.json",
         "{repo}/configs/m4_uncertainty.json"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.training.long_cascade",
+          "ecg_core.training.h4_long_upgrade",
           "--config",
-          "{repo}/configs/m5_long_cascade.json",
-          "--h3-config",
-          "{repo}/configs/m4_h3_long_qrs.json",
+          "{repo}/configs/m5_h4_upgrade.json",
           "--h2-config",
           "{repo}/configs/m1_qrs.json",
           "--h4-config",
           "{repo}/configs/m2_beat.json",
+          "--h3-config",
+          "{repo}/configs/m4_h3_long_qrs.json",
+          "--cascade-config",
+          "{repo}/configs/m5_long_cascade.json",
           "--pins",
           "{repo}/configs/m4_uncertainty.json",
           "--project",
@@ -189,7 +225,7 @@
           "{run_dir}"
         ]
       ],
-      "note": "单次运行：冻结 H2/H3/H4 源校验、19 条长程三路定位及参考中心对照分类、两档 H8 联律代理比较、分类计数误差和标准研究复核索引；仅科研回归，不重新选择参数。"
+      "note": "六个连续子任务：冻结源校验、47条半小时 MITDB 数据、两种 H4 各16 epoch、验证集选模及内部测试、固定19条 INCART 长程联律/计数回归。可用GPU自动加速，否则CPU。只做科研，不自动晋级。"
     }
   ]
 }

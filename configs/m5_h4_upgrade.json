@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "full_length_h4_research_upgrade",
+  "seconds_per_record": 1800,
+  "seed": 20261217,
+  "cpu_threads": 4,
+  "epochs_per_variant": 16,
+  "batch_size": 256,
+  "draws_per_epoch": 32768,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "max_class_weight": 8.0,
+  "variants": ["weighted_ce", "balanced_augmented"],
+  "selection_classes": ["N", "S", "V"],
+  "selection_scope": "mitdb_validation_only",
+  "minimum_record_fraction": 0.9,
+  "external_scope": "previously_exposed_incart_regression_only"
+}

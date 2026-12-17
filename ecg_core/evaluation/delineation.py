@@ -66,11 +66,17 @@ def add(dst, src):
 
 
 def evaluate(records, targets, masks, probs, threshold, cfg, include_details=False):
+    candidates = [decode(prob, threshold, cfg["min_candidate_samples"]) for prob in probs]
+    return evaluate_candidates(records, targets, masks, candidates, cfg, include_details)
+
+
+def evaluate_candidates(records, targets, masks, candidate_rows, cfg, include_details=False):
+    """The same frozen reference scope for comparing different decoders."""
     totals = {w: empty() for w in CLASSES}
     details = []
     fs = cfg["source_fs_hz"]
-    for r, y, mask, prob in zip(records, targets, masks, probs):
-        candidates = decode(prob, threshold, cfg["min_candidate_samples"])
+    for r, y, mask, waves in zip(records, targets, masks, candidate_rows, strict=True):
+        candidates = [dict(w) for w in waves]
         per_class = {}
         for k, w in enumerate(CLASSES):
             ref = [v for v in r["waves"] if v["wave"] == w]

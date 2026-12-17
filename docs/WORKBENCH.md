@@ -11,3 +11,5 @@ Implementation: scripts/workbench.py, configs/workbench.json, notebook. Tests co
 H3_DATA actual cloud run independently reviewed; H3_TRAIN CPU is now the only released stage. Use unchanged notebook cells ② and ③. [Training protocol](M4_H3_TRAIN_PROTOCOL.md).
 
 H3_TRAIN actual output independently reviewed and frozen. H3_MEASURE CPU released for strict geometric interval audit of frozen predictions, no training; ② sync then ③ run once. [Protocol](M4_H3_MEASURE_PROTOCOL.md).
+
+H3_MEASURE verified. H3_BATCH is one released task containing six dependent sub-tasks; one ② and ③ execution. Atomic task progress, separate best/last and history files, incremental external outputs. Stop on failure, preserve previous work; do not clear lock or rerun automatically. See [batch protocol](M4_H3_BATCH_PROTOCOL.md).

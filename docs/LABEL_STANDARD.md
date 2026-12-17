@@ -61,3 +61,6 @@ Six channels in fixed order P/QRS/T span, P/QRS/T peak. Explicit triplets superv
 
 ## H3_MEASURE
 Geometric PR/QRS/QT coordinate candidates only, strict unique bounded P/T association around predicted QRS. No reference-based candidate filtering or inferred negative. Ambiguity/record edge yields explicit unavailable reason; evaluate against directly adjacent source landmarks with one-to-one QRS IoU and linked wave IoU. No clinical threshold, QTc or confirmation.
+
+## H3_BATCH
+Training-only additional class-specific background proxy across complete adjacent manual P-QRS-T cycles. Original narrower v1 masks retained for all LUDB comparisons; incomplete labels remain unknown. Observed XQRS anchors signal-only, never reference input. QTDB external .q1c reference sparse jointly viewed two leads, landmark boundaries optional; unmarked time and unsupported annotations not negatives. Baseline and champion measured by annotated fiducial recall and conditional landmark error only.

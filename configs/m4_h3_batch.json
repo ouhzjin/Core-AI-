@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h3_cycle_aware_retraining_and_external_research_batch",
+  "measure_run_id": "m4_h3_measure_20261217T045756Z_d521bfcc",
+  "measure_commit": "405b218245625739734a8c0f217b631dc5fa0429ba4fd277819e297c42a38f68",
+  "measure_metrics_sha256": "7d3a6fbfd20422364d5a730e4db7a03fa10977bc67790f0761cc6998cab2fc8b",
+  "seed": 20261217,
+  "source_fs_hz": 500,
+  "source_samples": 5000,
+  "min_candidate_samples": 6,
+  "match_iou": 0.5,
+  "peak_radius_samples": 4,
+  "anchor_radius_samples": 12,
+  "anchor_tolerance_ms": 80,
+  "epochs": 30,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "peak_loss_weight": 0.5,
+  "max_positive_weight": 30,
+  "cpu_threads": 4,
+  "thresholds": [0.35, 0.5, 0.65, 0.8],
+  "external": {
+    "dataset": "qtdb",
+    "version": "1.0.0",
+    "pn_dir": "qtdb/1.0.0",
+    "annotation": "q1c",
+    "lead_index": 0,
+    "source_fs_hz": 250,
+    "hop_samples_at_500hz": 4000,
+    "peak_tolerance_ms": 50,
+    "records_by_source": {
+      "mit_st_change": ["sel301","sel302","sel306","sel307","sel308","sel310"],
+      "mit_supraventricular": ["sel803","sel808","sel811","sel820","sel821","sel840","sel847","sel853","sel871","sel872","sel873","sel883","sel891"],
+      "mit_normal_sinus": ["sel16265","sel16272","sel16273","sel16420","sel16483","sel16539","sel16773","sel16786","sel16795","sel17453"]
+    }
+  }
+}

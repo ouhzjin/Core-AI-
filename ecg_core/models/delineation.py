@@ -10,9 +10,9 @@ def block(cin, cout):
 
 
 class DelineationNet(nn.Module):
-    def __init__(self):
+    def __init__(self, input_channels=1):
         super().__init__()
-        self.down = nn.ModuleList([block(1, 12), block(12, 24), block(24, 32)])
+        self.down = nn.ModuleList([block(input_channels, 12), block(12, 24), block(24, 32)])
         self.mid = block(32, 48)
         self.up = nn.ModuleList([block(48+32, 32), block(32+24, 24), block(24+12, 12)])
         self.span_head = nn.Conv1d(12, 3, 1)

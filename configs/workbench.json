@@ -60,35 +60,58 @@
       "id": "H3_TRAIN",
       "run_id": "m4_h3_train_20261217T040432Z_b76748e5",
       "note": "实际 12 轮训练及全部已保存候选评估独立复核；测试范围内 macro-F1 89.15%，641 个未知候选，冻结研究基线，非临床验收。"
+    },
+    {
+      "id": "H3_MEASURE",
+      "run_id": "m4_h3_measure_20261217T045756Z_d521bfcc",
+      "note": "实际 59 份记录候选与统计精确复算；PR/QT 严格关联失败，QRS 272/276，冻结基线。"
     }
   ],
   "stages": [
     {
-      "id": "H3_MEASURE",
+      "id": "H3_BATCH",
       "state": "ready",
-      "prefix": "m4_h3_measure_",
+      "prefix": "m4_h3_batch_",
       "requires": [
-        "H3_TRAIN"
+        "H3_MEASURE"
       ],
       "device": "cpu",
       "required_artifacts": [
-        "interval_candidates.json",
-        "evaluation.json"
+        "task_progress.json",
+        "data_anchor_audit.json",
+        "best_cycle_wave.pt",
+        "last_cycle_wave.pt",
+        "history_cycle_wave.json",
+        "best_cycle_anchor.pt",
+        "last_cycle_anchor.pt",
+        "history_cycle_anchor.json",
+        "selection.json",
+        "internal_evaluation.json",
+        "noise_stress.json",
+        "external_audit.json",
+        "external_predictions.json",
+        "external_evaluation.json"
       ],
       "required_paths": [
+        "{repo}/configs/m4_h3_batch.json",
         "{repo}/configs/m4_h3_measure.json",
-        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/metrics.json",
+        "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc/metrics.json",
+        "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc/run_manifest.json",
+        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/best.pt",
         "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/predictions.json",
-        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/run_manifest.json",
         "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/dataset_manifest.json",
         "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/lead_ii_signals.npz"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.evaluation.interval_pilot",
+          "ecg_core.training.h3_batch",
           "--config",
+          "{repo}/configs/m4_h3_batch.json",
+          "--measure-config",
           "{repo}/configs/m4_h3_measure.json",
+          "--measure-dir",
+          "{project}/experiments/m4_h3_measure_20261217T045756Z_d521bfcc",
           "--wave-dir",
           "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5",
           "--data-dir",
@@ -97,7 +120,7 @@
           "{run_dir}"
         ]
       ],
-      "note": "冻结 H3 候选，严格几何关联 PR/QRS/QT、歧义拒判、覆盖率及条件误差审计；不训练，不使用参考标注进行关联。已曝光 holdout 的回顾性误差分析，非临床测量。"
+      "note": "一次运行六项：源/心拍锚点审计、周期增强与锚点模型各30轮、24项验证选择、内部/三种噪声压力测试、新QTDB固定29条外部记录。步骤独立存档，失败中止且保留已完成产物，不代表临床验收。"
     }
   ]
 }

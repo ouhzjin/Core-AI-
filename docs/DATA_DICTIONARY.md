@@ -49,3 +49,6 @@ Each observation retains native center, source/method-scoped beat ID, coarse cla
 
 ## H3_TRAIN outputs
 `predictions.json`: source identity, validation selection, native 500 Hz coordinates, split/record ID, candidate wave/onset_sample/peak_sample/offset_sample/end_sample_exclusive, segment_score and peak_score (uncalibrated), assessment_scope (reference_scoped or unassessed_unknown, evaluation-only metadata), requires_review=true, auto_confirm_allowed=false. Inclusive offset retained; range is half-open. Per-class record summaries and aggregate `metrics.json` report matched errors in ms, reference-scope event/sample counts and unknown candidate counts; null denotes undefined metric. `selection.json` records validation-only trials. Research artifacts, not clinical intervals or reports.
+
+## H3_MEASURE outputs
+`interval_candidates.json`: record/split/source rate, frozen wave coordinate evidence indices, predicted QRS anchor, per-measure candidate or unavailable state, reason, endpoint samples, raw coordinate difference in ms or null, linked_wave_id or null; always review-only. `evaluation.json`: separate retrospective reference availability/matching/coverage, rejection counts, unknown reference/unmatched anchors and conditional error summaries. `metrics.json` aggregates without per-record detail. No clinical report or QTc.

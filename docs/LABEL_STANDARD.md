@@ -58,3 +58,6 @@ In version 1.0.1 channel-specific manual annotation, p/N/t denote P/QRS/T peak l
 
 ## H3_TRAIN pilot supervision
 Six channels in fixed order P/QRS/T span, P/QRS/T peak. Explicit triplets supervise inclusive source spans (half-open [onset,offset+1)), peak ±4 samples clipped to span. Only adjacent canonical P→QRS, QRS→T, T→P transitions permit bounded two-class background proxies. No inferred negative on missing annotation or unknown stretches. Unparsed records excluded, no relabeling. Predicted candidates and unknown scope never imply confirmed waves or diagnosis. [Protocol](M4_H3_TRAIN_PROTOCOL.md).
+
+## H3_MEASURE
+Geometric PR/QRS/QT coordinate candidates only, strict unique bounded P/T association around predicted QRS. No reference-based candidate filtering or inferred negative. Ambiguity/record edge yields explicit unavailable reason; evaluate against directly adjacent source landmarks with one-to-one QRS IoU and linked wave IoU. No clinical threshold, QTc or confirmation.

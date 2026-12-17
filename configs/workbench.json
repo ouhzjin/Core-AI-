@@ -55,44 +55,49 @@
       "id": "H3_DATA",
       "run_id": "m4_h3_data_20261217T024916Z_3e940f05",
       "note": "200 份手工标注与波形、哈希及划分已独立复核；197 份可用，3 份未解析标记排除首轮训练。"
+    },
+    {
+      "id": "H3_TRAIN",
+      "run_id": "m4_h3_train_20261217T040432Z_b76748e5",
+      "note": "实际 12 轮训练及全部已保存候选评估独立复核；测试范围内 macro-F1 89.15%，641 个未知候选，冻结研究基线，非临床验收。"
     }
   ],
   "stages": [
     {
-      "id": "H3_TRAIN",
+      "id": "H3_MEASURE",
       "state": "ready",
-      "prefix": "m4_h3_train_",
+      "prefix": "m4_h3_measure_",
       "requires": [
-        "H3_DATA"
+        "H3_TRAIN"
       ],
       "device": "cpu",
       "required_artifacts": [
-        "best.pt",
-        "last.pt",
-        "history.json",
-        "selection.json",
-        "predictions.json"
+        "interval_candidates.json",
+        "evaluation.json"
       ],
       "required_paths": [
-        "{repo}/configs/m4_h3_train.json",
-        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/metrics.json",
-        "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/run_manifest.json",
+        "{repo}/configs/m4_h3_measure.json",
+        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/metrics.json",
+        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/predictions.json",
+        "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5/run_manifest.json",
         "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/dataset_manifest.json",
         "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05/lead_ii_signals.npz"
       ],
       "commands": [
         [
           "-m",
-          "ecg_core.training.delineation",
+          "ecg_core.evaluation.interval_pilot",
           "--config",
-          "{repo}/configs/m4_h3_train.json",
+          "{repo}/configs/m4_h3_measure.json",
+          "--wave-dir",
+          "{project}/experiments/m4_h3_train_20261217T040432Z_b76748e5",
           "--data-dir",
           "{project}/experiments/m4_h3_data_20261217T024916Z_3e940f05",
           "--run-dir",
           "{run_dir}"
         ]
       ],
-      "note": "H3 第二步：固定 LUDB 197 份记录，原始 500 Hz P/QRS/T 波段和峰值双子头训练；CPU 12 轮，验证集选模型与阈值，测试一次，未知候选单列。非临床性能。"
+      "note": "冻结 H3 候选，严格几何关联 PR/QRS/QT、歧义拒判、覆盖率及条件误差审计；不训练，不使用参考标注进行关联。已曝光 holdout 的回顾性误差分析，非临床测量。"
     }
   ]
 }

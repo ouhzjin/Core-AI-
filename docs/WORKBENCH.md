@@ -9,3 +9,5 @@ Open `notebooks/ECG_Core_AI_WORKBENCH.ipynb` once via Colab, save a copy in the 
 Implementation: scripts/workbench.py, configs/workbench.json, notebook. Tests cover history skip, dependency review gate, monitor-only, duplicate/incomplete/corrupt blocking, current commit verification, path safety and lock. Colab runtime orchestration tested via local fixtures; actual live workbench first run pending.
 
 H3_DATA actual cloud run independently reviewed; H3_TRAIN CPU is now the only released stage. Use unchanged notebook cells ② and ③. [Training protocol](M4_H3_TRAIN_PROTOCOL.md).
+
+H3_TRAIN actual output independently reviewed and frozen. H3_MEASURE CPU released for strict geometric interval audit of frozen predictions, no training; ② sync then ③ run once. [Protocol](M4_H3_MEASURE_PROTOCOL.md).

@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "h3_frozen_wave_association_and_interval_research",
+  "wave_run_id": "m4_h3_train_20261217T040432Z_b76748e5",
+  "wave_commit": "9d2e5939fe8d703d1567749e19ab5e6dccb744b01807ee5627a12f214f49c775",
+  "wave_metrics_sha256": "3d97d47d9be9cd2eeeda8acbc6e278b052113737b500b20b58b65fc68176861c",
+  "wave_manifest_sha256": "f7d885e4c803d147ad7d8e178bf31cdfd47f518b1f36300fa7e5ad13640f52bb",
+  "wave_predictions_sha256": "84f6989577ddaddad440945d91dc1d6d4ccd5fae5400f9ddcd98579f96916073",
+  "source_fs_hz": 500,
+  "source_samples": 5000,
+  "match_iou": 0.5,
+  "association_rule": "unique_nonoverlapping_wave_between_consecutive_qrs_anchors_v1"
+}

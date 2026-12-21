@@ -48,3 +48,9 @@ No corpus addition; H10 uses exact H7/H8/H9 archives and previous exposed holdou
 
 ## H3_LONG_QRS INCART source
 [INCART v1.0.0](https://physionet.org/content/incartdb/1.0.0/), DOI 10.13026/C2V88N, ODC Attribution v1.0. Fixed 19 half-hour excerpts; selected native lead II (257 Hz), dense .atr beat references. 75 excerpts originate from 32 Holter recordings, so no individual independence claimed; fiducials based on all leads, timing may be imperfect. No selection on external output. Retrieval pending Colab. [Protocol](M4_H3_LONG_QRS_PROTOCOL.md).
+
+M5_LONG_CASCADE reuses the exact previously exposed H3 INCART record scope and verified waveform hashes, fixed lead and native coordinate system; no new dataset or patient-independence claim, no selection on this corpus.
+
+## M7 bounded new-source research
+
+- [MIT-BIH Supraventricular Arrhythmia Database (SVDB) v1.0.0](https://physionet.org/content/svdb/1.0.0/), DOI 10.13026/C2V30W, Open Data Commons Attribution License v1.0. Cite Greenwald SD (MIT PhD thesis, 1990) and PhysioNet as instructed by the source. Public RECORDS inventory 78 half-hour recordings; predeclared 36 train / 12 development validation / 30 reserved, lead index 0, native 128 Hz verified at actual retrieval. User starts this particular research scope explicitly through the workbench. The patient identity and cross-corpus subject overlap are unverified; record IDs are only grouping proxies. Screen duplicate waveform/long RR signatures before fitting, block on clues; no reserved retrieval or independent validation claims. No new raw source or private result belongs in GitHub. See [M7 protocol](M7_SVDB_TRANSFER_PROTOCOL.md). Icentia11k remains pending separate license and purpose review.

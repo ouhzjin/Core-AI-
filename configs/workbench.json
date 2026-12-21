@@ -198,7 +198,7 @@
     },
     {
       "id": "M6_H4_CONTEXT",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m6_h4_context_",
       "requires": [
         "H4",
@@ -293,7 +293,84 @@
           "{run_dir}"
         ]
       ],
-      "note": "12项长批次，四组模型各3折×10 epoch，固定选模和18 epoch全训练组重训；患者模板/相邻上下文/难负样本、OOF置信与拒判、三种压力测试、长程联律/计数回归，输出review_digest.json。GPU。"
+      "note": "已执行并核验完整产物；仅监控，不重复运行。M6科研候选未自动晋级。"
+    },
+    {
+      "id": "M7_SVDB_TRANSFER",
+      "state": "ready",
+      "prefix": "m7_svdb_transfer_",
+      "requires": [
+        "H4",
+        "H5",
+        "H8",
+        "H9",
+        "H10"
+      ],
+      "verified_requires": [
+        "M5_H4_UPGRADE",
+        "M6_H4_CONTEXT"
+      ],
+      "device": "cuda",
+      "required_artifacts": [
+        "task_progress.json",
+        "split_manifest.json",
+        "source_audit.json",
+        "source_progress.json",
+        "svdb_train.npz",
+        "svdb_validation.npz",
+        "frozen_baselines.json",
+        "m5_svdb_validation.npz",
+        "m6_svdb_validation.npz",
+        "selection.json",
+        "selected_model.pt",
+        "selected_validation.json",
+        "cascade_records.json",
+        "cascade_summary.json",
+        "mitdb_regression.json",
+        "mitdb_validation_m7.npz",
+        "mitdb_test_m7.npz",
+        "review_digest.json",
+        "svdb_only_best.pt",
+        "svdb_only_last.pt",
+        "svdb_only_history.json",
+        "svdb_only_validation.npz",
+        "mixed_replay_best.pt",
+        "mixed_replay_last.pt",
+        "mixed_replay_history.json",
+        "mixed_replay_validation.npz",
+        "mixed_hard_best.pt",
+        "mixed_hard_last.pt",
+        "mixed_hard_history.json",
+        "mixed_hard_validation.npz"
+      ],
+      "required_paths": [
+        "{repo}/configs/m7_svdb_transfer.json",
+        "{repo}/configs/m1_qrs.json",
+        "{repo}/configs/m2_beat.json",
+        "{repo}/configs/m5_h4_upgrade.json",
+        "{repo}/configs/m6_h4_context.json"
+      ],
+      "commands": [
+        [
+          "-m",
+          "ecg_core.training.svdb_transfer",
+          "--config",
+          "{repo}/configs/m7_svdb_transfer.json",
+          "--h2-config",
+          "{repo}/configs/m1_qrs.json",
+          "--h4-config",
+          "{repo}/configs/m2_beat.json",
+          "--m5-config",
+          "{repo}/configs/m5_h4_upgrade.json",
+          "--m6-config",
+          "{repo}/configs/m6_h4_context.json",
+          "--project",
+          "{project}",
+          "--run-dir",
+          "{run_dir}"
+        ]
+      ],
+      "note": "新公开SVDB v1.0.0（ODC Attribution v1.0）科研数据，固定36训练/12开发验证/30封存不读取；先审计支持度/重复线索；三组20 epoch迁移训练、M5/M6对照、XQRS级联、联律代理/拒判/计数、旧MITDB回归。患者身份未核实，不作独立患者或临床验证。确认该研究范围后执行，GPU。"
     }
   ]
 }

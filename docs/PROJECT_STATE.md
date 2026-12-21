@@ -104,3 +104,15 @@
 - The original external-reference coordinate check was too strict for a source annotation stream. Preserve the raw stream and use native half-open scoring scope; record boundary exclusions and order diagnostics, explicitly mark ambiguous in-range reference records unscorable.
 - Recovery separately verifies completed task and record-prefix hashes and replays the record metrics before copying; original failed archive remains unchanged. Prior model, selection, tolerances and benchmark protocol are frozen. No new training or result-derived parameter changes.
 - Local tests: 177 discovered, 171 passed, 6 optional dependency skips. Synthetic interrupted-run replay, remaining-record-only execution, out-of-range and ambiguous references and tamper blocking passed. Real remaining Colab inference pending.
+
+## M5_LONG_CASCADE release
+
+- H3 recovery archive remains monitor-only; new research stage verifies a unique complete archive, source configuration, frozen waveform identities and legacy H2/H4 checkpoint provenance. No prior task rerun.
+- New stage makes same-record comparisons across XQRS, H2 neural localization and H3 guarded candidates, frozen H4 classification plus evaluation-only oracle, H8 coarse pattern proxy under two fixed gates, class counts and research review index. Previously exposed INCART scope, no new training or parameter tuning. [Protocol](M5_LONG_CASCADE_PROTOCOL.md).
+- Local 181 tests discovered, 175 passed, 6 optional dependency skips. Actual Colab forward inference and cross-head results pending; no clinical acceptance.
+
+## M6 context archive review and M7 release
+
+- M6 actual cloud archive integrity and task completion reviewed privately. The context/template approach is worth retaining for research, but the external S false-positive problem and unavailable S review operating point prevent automatic promotion. No new private results, run identifiers, or weights in the public repository. Existing M6 monitor only.
+- M7_SVDB_TRANSFER introduces bounded SVDB v1.0.0 research development: fixed 36/12/30 record proxies, new source audit and duplicate-clue screen, no reserved retrieval, frozen M5/M6 baseline, three 20-epoch transfer arms, development-only checkpoint/variant/gate selection, fixed native-XQRS cascade and H8 count/pattern proxy, post-selection old MITDB regression. Explicit limited reference scope, record proxy rather than verified subject identity; no independent validation or clinical acceptance. [Protocol](M7_SVDB_TRANSFER_PROTOCOL.md).
+- Real SVDB retrieval/training pending Colab. Local tests cover fixed inventory, native masks, no annotation mask in detector feature inference, duplicate clues, support and review-state conservation. 202 local tests discovered: 194 passed, 8 optional-dependency skips (Torch/WFDB unavailable); no real SVDB retrieval, training or GPU inference locally.

@@ -1,0 +1,33 @@
+# M6_H4_CONTEXT — grouped context and error-reduction batch
+
+Release state: code and cached-source preflight implemented; actual GPU training and research review pending. This stage reuses the immutable previous full-length MITDB cache and INCART candidate archive; no new source, published experiment data or history rerun. The previous H4 upgrade remains a read-only monitor.
+
+## Predeclared research protocol
+
+- Reuse the same MITDB 1.0.0 fixed 1800 s / first lead, 360 Hz native coordinates, 250 Hz 200-sample physical-mV morphology crop, RR validity semantics, N/S/V/F/P/U map, 207 excluded, 201/202 one patient group. All 47 records remain in their original 30/8/8 patient-group splits. Verify prior manifest, every declared file hash and aligned prior held-out predictions. Data and weights are private Drive artifacts. No new source acquisition.
+- Within **original train only**, deterministically assign 30 patient groups to three folds of 10, balancing N/S/V support (2,048 fixed-seed candidate assignments; never split a patient's beats). Each fitting set excludes its held groups. Use randomly initialized networks in **all** folds, not weights trained on the full original training set. Exposed original validation, test and INCART never determine model choice or thresholds. Save fold inventories and OOF probabilities. The fold groups are not a novel independent cohort and selection on pooled OOF is exploratory; S/V prevalence may be concentrated in a few patients.
+- Record-local template: median of normalized morphology from disjoint alternating other observed crops within the same native 60 s block, minimum four support beats; amplitude scale retained. Signed central/whole-crop correlation, log RMS ratio, support and availability. No target labels, no assumption of normal morphology, no cross-record templates. Partially source-masked / near-flat crops do not provide context evidence; unavailable is explicit. Neighbor features use actual adjacent observed crop coordinates, both RR validity flags and agreement with native time, maximum 3s. This is offline, bidirectional context; no real-time causality claim. Source masks on cached data are retrospective reference scope, not learned quality; external source does not have synchronized learned H1.
+- Four fresh-initialized six-class models with same encoder family, sampling, epoch budget and seed policy: local morphology+RR; template only added; template + prev/next context; identical context plus train-only hard-negative mining. For the latter select top false-S and false-V propensity examples of other true classes on each fitting partition, up to 2,000 each, refresh every three epochs starting epoch 2, 25% hard sample draws. No labels from held group used in training, mining or feature construction. Fixed 10 epochs per fold, 12 separate training jobs, max 24,576 draws/epoch, batch 256. Keep final fixed epoch, not best held-fold epoch. AdamW, CUDA when available; registry requires GPU for this intentionally long batch.
+- Select variant with highest pooled OOF N/S/V macro-F1, deterministic variant-order tie. Report all six classes, per-patient confusion, per-fold scores, paired patient-resampling descriptive delta interval (not corrected for model selection). Temperature grid by pooled OOF NLL, S/V selective review thresholds by OOF recall subject to precision >=0.60 and recall >=0.30; no feasible gate => null (all predicted class candidates referred). These are exploratory engineering criteria, not clinical thresholds. Refit selected architecture from scratch on original train only for fixed 18 epochs. Gate/temperature transfer from cross-fitted predictions to refit model is uncertain; do not adjust from held-out results. Refit plus all folds = 138 epochs, max ~3.4M training draws.
+- Compare archived legacy and M5 classifiers and refit candidate on identical original MITDB val/test reference-centered samples; store class-wise error sources, patient scores, aligned probabilities, calibrated/referred masks. Three fixed synthetic stress conditions on exposed test only: amplitude x0.65, white noise SD 0.03 mV, polarity reversal. Recompute context after each transformation; compare M5 candidate and new candidate on same samples. Synthetic evidence is not device or motion validation.
+- Freeze source hash and exact previously exposed INCART 19-record H3 detected centers and reference-centered oracle; fetch same lead II (257 Hz), verify original signal hash and previous candidate coordinates. Evaluate raw new model and separate review-gated stream; referred S/V becomes unavailable, never N or negative, keeps original score and native center. No auto-relabel or clinical confirmation. Both raw and gated location must exactly match prior H3. Compare class counts/error per record, matched confusion, S error cases, H8 fixed 0.0/0.7 gates and strict proxy patterns. Raw branch uses original probability, gated uses calibrated probability and review flags; report coverage loss. Oracle is evaluation only. No AF/H6/H7 clinical claims and no new independent performance validation.
+- Every epoch saves a last checkpoint with weights/optimizer/random states/history and the hard pool; each fold has its own history and OOF archive. Runtime interruption keeps outputs; workbench prohibits duplicate automatic launch, explicit versioned recovery will be needed on failure. No automatic model promotion. Training never modifies prior data/checkpoints.
+
+## Workbench batch: 12 tasks
+
+1. verify source archives, reconstruct context per split;
+2. train-only three-fold assignment;
+3. local OOF (30 epochs);
+4. template OOF (30);
+5. context OOF (30);
+6. hard-negative OOF (30);
+7. OOF selection, paired patient bootstrap, calibration/review policy freeze;
+8. fresh selected refit (18);
+9. internal retrospective comparison and error sources;
+10. three synthetic stress conditions;
+11. 19-record frozen external cascade, raw and referred modes;
+12. compact machine-readable review_digest.json, all manifests and SHA-256 checks, no clinical report.
+
+review_digest.json is designed as the first file for assistant review: fold supports, ablation scores/deltas, gate selection, per-class internal/stress/external performance, count errors, worst S count discrepancy records, proxy events and limitations. Full OOF data/patient scores, private per-record candidate evidence, checkpoints, and task ledger are separate. metrics.json binds summary identity/artifacts. No patient/record-derived run IDs, benchmark result values or weights are committed to public GitHub.
+
+Longer roadmap is in [M6–M10](ROADMAP_M6_M10.md).

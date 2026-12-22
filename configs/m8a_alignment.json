@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "svdb_development_qrs_classifier_alignment",
+  "seed": 20261224,
+  "cpu_threads": 4,
+  "qrs_epochs": 12,
+  "qrs_draws": 1024,
+  "qrs_batch": 16,
+  "qrs_learning_rate": 0.0001,
+  "qrs_thresholds": [0.3, 0.5, 0.7],
+  "beat_epochs": 16,
+  "draws_per_epoch": 24576,
+  "batch_size": 256,
+  "learning_rate": 0.00005,
+  "weight_decay": 0.0001,
+  "max_class_weight": 8.0,
+  "variants": ["detected_only", "detected_replay", "hybrid_replay"],
+  "selection_scope": "same_svdb_development_validation_only",
+  "gate_grid": [0.0, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95],
+  "gate_min_precision": 0.6,
+  "gate_min_recall": 0.3
+}

@@ -80,3 +80,7 @@ The public-data download requires network access to PhysioNet and approved usage
 ### Current permanent workbench stage: M7 SVDB transfer
 
 M6 monitored, M7_SVDB_TRANSFER ready: fixed new development cohort (36 train / 12 development validation / 30 reserved and not accessed), 60 epochs if audit passes, frozen M5/M6 controls, three transfer/replay arms, native XQRS cascade, coarse H8 proxy/count error, post-selection exposed MITDB regression. Record grouping proxies only; not independent patient or clinical validation. Use the same workbench, ② sync then ③ execute after reading this research scope. [M7 protocol](docs/M7_SVDB_TRANSFER_PROTOCOL.md). [Extended roadmap](docs/ROADMAP_M6_M10.md).
+
+### Current stage: M8A localization/classifier alignment
+
+M7 monitor-only; M8A_ALIGNMENT runs eleven tasks, 12 H2 epochs + three 16-epoch H4 arms, same cached development data and no reserve access. Four detector comparisons, observed-center training, full detected-stream selection with missing/unmatched accounting and review gates, H8 and old MITDB regression. Use permanent workbench ② and ③. [Protocol](docs/M8A_ALIGNMENT_PROTOCOL.md).

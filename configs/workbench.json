@@ -297,7 +297,7 @@
     },
     {
       "id": "M7_SVDB_TRANSFER",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m7_svdb_transfer_",
       "requires": [
         "H4",
@@ -370,7 +370,93 @@
           "{run_dir}"
         ]
       ],
-      "note": "新公开SVDB v1.0.0（ODC Attribution v1.0）科研数据，固定36训练/12开发验证/30封存不读取；先审计支持度/重复线索；三组20 epoch迁移训练、M5/M6对照、XQRS级联、联律代理/拒判/计数、旧MITDB回归。患者身份未核实，不作独立患者或临床验证。确认该研究范围后执行，GPU。"
+      "note": "已完成并核验；仅监控，不重复运行。保留原候选、预留30条未读取。"
+    },
+    {
+      "id": "M8A_ALIGNMENT",
+      "state": "ready",
+      "prefix": "m8a_alignment_",
+      "requires": [
+        "H4",
+        "H5",
+        "H8",
+        "H9",
+        "H10"
+      ],
+      "verified_requires": [
+        "M5_LONG_CASCADE",
+        "M5_H4_UPGRADE",
+        "M7_SVDB_TRANSFER"
+      ],
+      "device": "cuda",
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "localization_baselines.json",
+        "qrs_best.pt",
+        "qrs_last.pt",
+        "qrs_history.json",
+        "detector_selection.json",
+        "localization_comparison.json",
+        "frozen_m7_detector_comparison.json",
+        "matched_train.npz",
+        "detected_validation.npz",
+        "training_alignment_audit.json",
+        "selection.json",
+        "selected_beat_model.pt",
+        "selected_cascade.json",
+        "mitdb_regression.json",
+        "mitdb_validation.npz",
+        "mitdb_test.npz",
+        "review_digest.json",
+        "detector_native_xqrs.npz",
+        "detector_work_xqrs.npz",
+        "detector_frozen_h2.npz",
+        "detector_adapted_h2.npz",
+        "detected_only_best.pt",
+        "detected_only_last.pt",
+        "detected_only_history.json",
+        "detected_only_validation.npz",
+        "detected_replay_best.pt",
+        "detected_replay_last.pt",
+        "detected_replay_history.json",
+        "detected_replay_validation.npz",
+        "hybrid_replay_best.pt",
+        "hybrid_replay_last.pt",
+        "hybrid_replay_history.json",
+        "hybrid_replay_validation.npz"
+      ],
+      "required_paths": [
+        "{repo}/configs/m8a_alignment.json",
+        "{repo}/configs/m7_svdb_transfer.json",
+        "{repo}/configs/m1_qrs.json",
+        "{repo}/configs/m2_beat.json",
+        "{repo}/configs/m5_h4_upgrade.json",
+        "{repo}/configs/m5_long_cascade.json"
+      ],
+      "commands": [
+        [
+          "-m",
+          "ecg_core.training.alignment_batch",
+          "--config",
+          "{repo}/configs/m8a_alignment.json",
+          "--m7-config",
+          "{repo}/configs/m7_svdb_transfer.json",
+          "--h2-config",
+          "{repo}/configs/m1_qrs.json",
+          "--h4-config",
+          "{repo}/configs/m2_beat.json",
+          "--m5-config",
+          "{repo}/configs/m5_h4_upgrade.json",
+          "--cascade-config",
+          "{repo}/configs/m5_long_cascade.json",
+          "--project",
+          "{project}",
+          "--run-dir",
+          "{run_dir}"
+        ]
+      ],
+      "note": "11项GPU长批次：复用SVDB开发缓存，30条封存不读取；原生/重采样XQRS、旧H2及12 epoch定位迁移；实际检测心拍判别三臂各16 epoch，含漏检误检的级联选模和拒判、H8代理/计数及旧MITDB回归。共60 epoch，无自动晋级。"
     }
   ]
 }

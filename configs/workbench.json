@@ -4,67 +4,67 @@
     {
       "id": "M0",
       "run_id": null,
-      "note": "环境和小样本 smoke 已复核；不是训练或临床验收。"
+      "note": "\u73af\u5883\u548c\u5c0f\u6837\u672c smoke \u5df2\u590d\u6838\uff1b\u4e0d\u662f\u8bad\u7ec3\u6216\u4e34\u5e8a\u9a8c\u6536\u3002"
     },
     {
       "id": "H1",
       "run_id": "m1_h1_20261216T072620Z_926efcc4",
-      "note": "质判基线已复核；少量受试者，性能待优化。"
+      "note": "\u8d28\u5224\u57fa\u7ebf\u5df2\u590d\u6838\uff1b\u5c11\u91cf\u53d7\u8bd5\u8005\uff0c\u6027\u80fd\u5f85\u4f18\u5316\u3002"
     },
     {
       "id": "H2",
       "run_id": "m1_h2_20261216T083415Z_4c68b91e",
-      "note": "心拍定位基线已复核；XQRS 与学习定位分开保留。"
+      "note": "\u5fc3\u62cd\u5b9a\u4f4d\u57fa\u7ebf\u5df2\u590d\u6838\uff1bXQRS \u4e0e\u5b66\u4e60\u5b9a\u4f4d\u5206\u5f00\u4fdd\u7559\u3002"
     },
     {
       "id": "H4",
       "run_id": "m2_h4_20261216T100316Z_70c154cc",
-      "note": "心拍分类基线已复核；少数类别和室性精度待优化。"
+      "note": "\u5fc3\u62cd\u5206\u7c7b\u57fa\u7ebf\u5df2\u590d\u6838\uff1b\u5c11\u6570\u7c7b\u522b\u548c\u5ba4\u6027\u7cbe\u5ea6\u5f85\u4f18\u5316\u3002"
     },
     {
       "id": "H5",
       "run_id": "m2_h5_20261216T101829Z_e03cea9e",
-      "note": "形态模板基线已复核；禁止自动改类。"
+      "note": "\u5f62\u6001\u6a21\u677f\u57fa\u7ebf\u5df2\u590d\u6838\uff1b\u7981\u6b62\u81ea\u52a8\u6539\u7c7b\u3002"
     },
     {
       "id": "H6",
       "run_id": "m3_h6_20261216T103633Z_369b97a1",
-      "note": "30 秒节律窗口基线已复核。"
+      "note": "30 \u79d2\u8282\u5f8b\u7a97\u53e3\u57fa\u7ebf\u5df2\u590d\u6838\u3002"
     },
     {
       "id": "H7",
       "run_id": "m3_h7_20261216T110221Z_6107858c",
-      "note": "连续节律候选已复核；事件性能仍不足。"
+      "note": "\u8fde\u7eed\u8282\u5f8b\u5019\u9009\u5df2\u590d\u6838\uff1b\u4e8b\u4ef6\u6027\u80fd\u4ecd\u4e0d\u8db3\u3002"
     },
     {
       "id": "H8",
       "run_id": "m3_h8_20261217T014913Z_ef6f140d",
-      "note": "联律候选规则及代理参考评估已复核。"
+      "note": "\u8054\u5f8b\u5019\u9009\u89c4\u5219\u53ca\u4ee3\u7406\u53c2\u8003\u8bc4\u4f30\u5df2\u590d\u6838\u3002"
     },
     {
       "id": "H9",
       "run_id": "m4_h9_20261217T015805Z_8cdd51d6",
-      "note": "校准和拒判基线已复核；覆盖率和少数类待优化。"
+      "note": "\u6821\u51c6\u548c\u62d2\u5224\u57fa\u7ebf\u5df2\u590d\u6838\uff1b\u8986\u76d6\u7387\u548c\u5c11\u6570\u7c7b\u5f85\u4f18\u5316\u3002"
     },
     {
       "id": "H10",
       "run_id": "m4_h10_20261217T022755Z_44499265",
-      "note": "统计和内部结构输出 104 个分析单元已完整复算；JSON/CSV 校验通过。工程闭环，非临床验收。"
+      "note": "\u7edf\u8ba1\u548c\u5185\u90e8\u7ed3\u6784\u8f93\u51fa 104 \u4e2a\u5206\u6790\u5355\u5143\u5df2\u5b8c\u6574\u590d\u7b97\uff1bJSON/CSV \u6821\u9a8c\u901a\u8fc7\u3002\u5de5\u7a0b\u95ed\u73af\uff0c\u975e\u4e34\u5e8a\u9a8c\u6536\u3002"
     },
     {
       "id": "H3_DATA",
       "run_id": "m4_h3_data_20261217T024916Z_3e940f05",
-      "note": "200 份手工标注与波形、哈希及划分已独立复核；197 份可用，3 份未解析标记排除首轮训练。"
+      "note": "200 \u4efd\u624b\u5de5\u6807\u6ce8\u4e0e\u6ce2\u5f62\u3001\u54c8\u5e0c\u53ca\u5212\u5206\u5df2\u72ec\u7acb\u590d\u6838\uff1b197 \u4efd\u53ef\u7528\uff0c3 \u4efd\u672a\u89e3\u6790\u6807\u8bb0\u6392\u9664\u9996\u8f6e\u8bad\u7ec3\u3002"
     },
     {
       "id": "H3_TRAIN",
       "run_id": "m4_h3_train_20261217T040432Z_b76748e5",
-      "note": "实际 12 轮训练及全部已保存候选评估独立复核；测试范围内 macro-F1 89.15%，641 个未知候选，冻结研究基线，非临床验收。"
+      "note": "\u5b9e\u9645 12 \u8f6e\u8bad\u7ec3\u53ca\u5168\u90e8\u5df2\u4fdd\u5b58\u5019\u9009\u8bc4\u4f30\u72ec\u7acb\u590d\u6838\uff1b\u6d4b\u8bd5\u8303\u56f4\u5185 macro-F1 89.15%\uff0c641 \u4e2a\u672a\u77e5\u5019\u9009\uff0c\u51bb\u7ed3\u7814\u7a76\u57fa\u7ebf\uff0c\u975e\u4e34\u5e8a\u9a8c\u6536\u3002"
     },
     {
       "id": "H3_MEASURE",
       "run_id": "m4_h3_measure_20261217T045756Z_d521bfcc",
-      "note": "实际 59 份记录候选与统计精确复算；PR/QT 严格关联失败，QRS 272/276，冻结基线。"
+      "note": "\u5b9e\u9645 59 \u4efd\u8bb0\u5f55\u5019\u9009\u4e0e\u7edf\u8ba1\u7cbe\u786e\u590d\u7b97\uff1bPR/QT \u4e25\u683c\u5173\u8054\u5931\u8d25\uff0cQRS 272/276\uff0c\u51bb\u7ed3\u57fa\u7ebf\u3002"
     }
   ],
   "stages": [
@@ -91,7 +91,7 @@
         "external_predictions.json",
         "external_evaluation.json"
       ],
-      "note": "既有 H3_BATCH 仅监控，不重跑；后续专项须先由本地 Drive 校验唯一完整产物。完整性不等于临床验收。"
+      "note": "\u65e2\u6709 H3_BATCH \u4ec5\u76d1\u63a7\uff0c\u4e0d\u91cd\u8dd1\uff1b\u540e\u7eed\u4e13\u9879\u987b\u5148\u7531\u672c\u5730 Drive \u6821\u9a8c\u552f\u4e00\u5b8c\u6574\u4ea7\u7269\u3002\u5b8c\u6574\u6027\u4e0d\u7b49\u4e8e\u4e34\u5e8a\u9a8c\u6536\u3002"
     },
     {
       "id": "H3_LONG_QRS",
@@ -113,7 +113,7 @@
         "incart_evaluation.json",
         "incart_index.json"
       ],
-      "note": "原始 H3_LONG_QRS 运行只读监控，保留既有结果与错误日志；不重跑。"
+      "note": "\u539f\u59cb H3_LONG_QRS \u8fd0\u884c\u53ea\u8bfb\u76d1\u63a7\uff0c\u4fdd\u7559\u65e2\u6709\u7ed3\u679c\u4e0e\u9519\u8bef\u65e5\u5fd7\uff1b\u4e0d\u91cd\u8dd1\u3002"
     },
     {
       "id": "H3_LONG_QRS_RESUME",
@@ -135,7 +135,7 @@
         "incart_evaluation.json",
         "incart_index.json"
       ],
-      "note": "续跑 archive 仅监控，不重跑；下一阶段独立本地核验完整性与固定标注范围。",
+      "note": "\u7eed\u8dd1 archive \u4ec5\u76d1\u63a7\uff0c\u4e0d\u91cd\u8dd1\uff1b\u4e0b\u4e00\u9636\u6bb5\u72ec\u7acb\u672c\u5730\u6838\u9a8c\u5b8c\u6574\u6027\u4e0e\u56fa\u5b9a\u6807\u6ce8\u8303\u56f4\u3002",
       "failed_requires": [
         "H3_LONG_QRS"
       ]
@@ -161,7 +161,7 @@
         "cascade_summary.json",
         "review_index.json"
       ],
-      "note": "原 M5 长程联动结果仅监控与完整性校验，不重跑；下阶段冻结定位与源数据。"
+      "note": "\u539f M5 \u957f\u7a0b\u8054\u52a8\u7ed3\u679c\u4ec5\u76d1\u63a7\u4e0e\u5b8c\u6574\u6027\u6821\u9a8c\uff0c\u4e0d\u91cd\u8dd1\uff1b\u4e0b\u9636\u6bb5\u51bb\u7ed3\u5b9a\u4f4d\u4e0e\u6e90\u6570\u636e\u3002"
     },
     {
       "id": "M5_H4_UPGRADE",
@@ -194,7 +194,7 @@
         "external_comparison.json",
         "external_records.json"
       ],
-      "note": "已发布的全程 H4 升级阶段仅监控与完整性复核；原数据、权重和结果不重跑、不覆盖。"
+      "note": "\u5df2\u53d1\u5e03\u7684\u5168\u7a0b H4 \u5347\u7ea7\u9636\u6bb5\u4ec5\u76d1\u63a7\u4e0e\u5b8c\u6574\u6027\u590d\u6838\uff1b\u539f\u6570\u636e\u3001\u6743\u91cd\u548c\u7ed3\u679c\u4e0d\u91cd\u8dd1\u3001\u4e0d\u8986\u76d6\u3002"
     },
     {
       "id": "M6_H4_CONTEXT",
@@ -293,7 +293,7 @@
           "{run_dir}"
         ]
       ],
-      "note": "已执行并核验完整产物；仅监控，不重复运行。M6科研候选未自动晋级。"
+      "note": "\u5df2\u6267\u884c\u5e76\u6838\u9a8c\u5b8c\u6574\u4ea7\u7269\uff1b\u4ec5\u76d1\u63a7\uff0c\u4e0d\u91cd\u590d\u8fd0\u884c\u3002M6\u79d1\u7814\u5019\u9009\u672a\u81ea\u52a8\u664b\u7ea7\u3002"
     },
     {
       "id": "M7_SVDB_TRANSFER",
@@ -370,11 +370,11 @@
           "{run_dir}"
         ]
       ],
-      "note": "已完成并核验；仅监控，不重复运行。保留原候选、预留30条未读取。"
+      "note": "\u5df2\u5b8c\u6210\u5e76\u6838\u9a8c\uff1b\u4ec5\u76d1\u63a7\uff0c\u4e0d\u91cd\u590d\u8fd0\u884c\u3002\u4fdd\u7559\u539f\u5019\u9009\u3001\u9884\u755930\u6761\u672a\u8bfb\u53d6\u3002"
     },
     {
       "id": "M8A_ALIGNMENT",
-      "state": "ready",
+      "state": "monitor",
       "prefix": "m8a_alignment_",
       "requires": [
         "H4",
@@ -456,7 +456,76 @@
           "{run_dir}"
         ]
       ],
-      "note": "11项GPU长批次：复用SVDB开发缓存，30条封存不读取；原生/重采样XQRS、旧H2及12 epoch定位迁移；实际检测心拍判别三臂各16 epoch，含漏检误检的级联选模和拒判、H8代理/计数及旧MITDB回归。共60 epoch，无自动晋级。"
+      "note": "\u5df2\u5b8c\u6210\u5e76\u6838\u9a8c\uff1b\u4ec5\u76d1\u63a7\uff0c\u4e0d\u91cd\u590d\u8fd0\u884c\u3002\u5b9a\u4f4d\u548c\u7ea7\u8054\u5df2\u5f62\u6210\u5f00\u53d1\u5019\u9009\uff0c\u672a\u4e34\u5e8a\u9a8c\u8bc1\u3002"
+    },
+    {
+      "id": "M8B_SEQUENCE",
+      "state": "ready",
+      "prefix": "m8b_sequence_",
+      "requires": [
+        "H4",
+        "H5",
+        "H8",
+        "H9",
+        "H10"
+      ],
+      "verified_requires": [
+        "M7_SVDB_TRANSFER",
+        "M8A_ALIGNMENT"
+      ],
+      "device": "cuda",
+      "required_artifacts": [
+        "task_progress.json",
+        "source_verification.json",
+        "sequence_support.json",
+        "baseline_replay.json",
+        "selection.json",
+        "signal_only_candidates.json",
+        "review_digest.json",
+        "event_only_best.pt",
+        "event_only_last.pt",
+        "event_only_history.json",
+        "event_only_validation.npz",
+        "event_only_comparison.json",
+        "joint_best.pt",
+        "joint_last.pt",
+        "joint_history.json",
+        "joint_validation.npz",
+        "joint_comparison.json",
+        "joint_probability_only_best.pt",
+        "joint_probability_only_last.pt",
+        "joint_probability_only_history.json",
+        "joint_probability_only_validation.npz",
+        "joint_probability_only_comparison.json"
+      ],
+      "required_paths": [
+        "{repo}/configs/m8b_sequence.json",
+        "{repo}/configs/m7_svdb_transfer.json",
+        "{repo}/configs/m8a_alignment.json",
+        "{repo}/configs/m1_qrs.json",
+        "{repo}/configs/m2_beat.json"
+      ],
+      "commands": [
+        [
+          "-m",
+          "ecg_core.training.sequence_batch",
+          "--config",
+          "{repo}/configs/m8b_sequence.json",
+          "--m7-config",
+          "{repo}/configs/m7_svdb_transfer.json",
+          "--m8a-config",
+          "{repo}/configs/m8a_alignment.json",
+          "--h2-config",
+          "{repo}/configs/m1_qrs.json",
+          "--h4-config",
+          "{repo}/configs/m2_beat.json",
+          "--project",
+          "{project}",
+          "--run-dir",
+          "{run_dir}"
+        ]
+      ],
+      "note": "9\u9879\u957f\u6279\u6b21\uff1aM8A\u51bb\u7ed3\u5b9a\u4f4d\u5206\u7c7b\u3001\u5b9e\u9645\u68c0\u6d4b\u5e8f\u5217\u3001H8\u8054\u5f8b\u4ee3\u7406\u6807\u7b7e\u3001\u4e09\u81c2\u65f6\u5e8f\u8bad\u7ec3\u540420 epoch\u3001\u539f\u7ea7\u8054\u590d\u73b0\u3001\u4e25\u683c\u4e8b\u4ef6\u5339\u914d\u53ca\u95e8\u69db\u7b5b\u9009\u3001\u4fe1\u53f7\u72ec\u7acb\u5019\u9009\u590d\u6838\u548c\u8ba1\u6570\u3002\u4ec5\u540c\u4e00\u5f00\u53d1\u5212\u5206\uff1b\u4fdd\u755930\u6761\u5c01\u5b58\uff1b\u4e0d\u81ea\u52a8\u664b\u7ea7\u3002"
     }
   ]
 }

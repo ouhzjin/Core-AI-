@@ -123,3 +123,9 @@
 - M8A_ALIGNMENT uses the same cached record-proxy development set, no reserve access. Four detector alternatives, 12-epoch H2 transfer and three 16-epoch detected-center H4 arms; model selection on full development cascade including misses, unmatched predictions, unknown scope and referral. No automatic promotion. Post-selection old MITDB regression only. [Protocol](M8A_ALIGNMENT_PROTOCOL.md).
 - Real cached M7 12-record fast scoring and per-method summaries exactly reproduced. Real M8A GPU training and detector adaptation pending.
 - Local suite: 206 discovered, 198 passed, 8 optional-dependency skips (PyTorch/WFDB unavailable locally). Actual cache metric replay exercised; real detector training and GPU forward paths remain to be tested in Colab.
+
+## M8A private review and M8B sequence release
+
+- M8A completed and was privately integrity-reviewed; the selected localization/classification chain remains a development-only research candidate. Same exposed development split; no automatic model promotion.
+- M8B_SEQUENCE reuses fixed cached record-proxy SVDB development data; all 30 reserved records remain sealed. Three 20-epoch temporal experiments (event-only, joint residual H4/H8, probability-only joint ablation), strict pattern proxy/beat guardrails, source-scoped comparison separated from signal-only candidate evidence, retained and referred outputs for manual review. [Protocol](M8B_SEQUENCE_PROTOCOL.md).
+- M8B GPU training pending; H1 quality, H3 delineation, H6/H7 rhythm episode validation and clinical acceptance are not established by this stage. 

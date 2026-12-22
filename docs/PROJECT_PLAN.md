@@ -286,3 +286,7 @@ checkpoint 保存权重、优化器、调度器、AMP、epoch/step、随机状�
 - 后续每次提交明确说明变更、当前测试结果、未解决问题及下次实施任务，更新 PROJECT_STATE.md；允许多开发账号或开发工具依据同一版本、规范和测试继续协作。
 - 对生理信号、模型、规则与报告保存可追溯版本；所有医疗相关新增能力应先限定科研用途、建立专项验收与复核路径。
 - 保持用户授权与隐私边界；不在公开仓库提交专有患者数据、密钥、账户信息、内部敏感资料或未获许可的第三方内容。
+
+### M8B — Temporal H4/H8 on actual detected streams
+
+After M8A alignment, use a frozen localization/classification chain, offline temporal context and head-specific supervision to compare event-only learning, joint residual beat/event learning and probability-only ablation. Apply development-only guards on beat classification and strict proxy event evidence, retaining reference-scoped scoring and signal-only review output separately. See [M8B protocol](M8B_SEQUENCE_PROTOCOL.md). This is an intermediate multi-head experiment, not final shared-encoder clinical validation; independent rhythm/interval/quality head work and locked independent-cohort evaluation remain necessary.

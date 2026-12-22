@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "svdb_development_temporal_heads",
+  "seed": 20261225,
+  "variants": ["event_only", "joint", "joint_probability_only"],
+  "epochs": 20,
+  "draws_per_epoch": 1024,
+  "batch_size": 32,
+  "window_beats": 128,
+  "stride_beats": 64,
+  "channels": 64,
+  "cpu_threads": 4,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "event_loss_weight": 0.5,
+  "max_positive_weight": 12,
+  "thresholds": [0.0, 0.15, 0.3, 0.45, 0.6, 0.75],
+  "minimum_event_f1_gain": 0.005,
+  "max_class_f1_drop": 0.03,
+  "max_macro_f1_drop": 0.02,
+  "max_event_recall_drop": 0.05,
+  "selection_scope": "same_exposed_svdb_development_validation_only"
+}
